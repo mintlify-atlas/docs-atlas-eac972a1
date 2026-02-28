@@ -1,0 +1,176 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "Attributes by Finsweet",
+  "projectDescription": "Open source JavaScript library for adding filters, sorting, search, CMS tabs, sliders and more to Webflow using simple HTML attributes.",
+  "theme": "mint",
+  "primaryColor": "#0F6FFF",
+  "lightColor": "#0F6FFF",
+  "darkColor": "#0D5CD8",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/how-it-works",
+              "concepts/attribute-system",
+              "concepts/webflow-integration"
+            ]
+          },
+          {
+            "group": "CMS & Lists",
+            "pages": [
+              "attributes/list",
+              "attributes/accordion",
+              "attributes/toc"
+            ]
+          },
+          {
+            "group": "Forms & Inputs",
+            "pages": [
+              "attributes/combobox",
+              "attributes/formsubmit",
+              "attributes/inputactive",
+              "attributes/inputcounter",
+              "attributes/mirrorinput",
+              "attributes/selectcustom",
+              "attributes/rangeslider"
+            ]
+          },
+          {
+            "group": "Media & Content",
+            "pages": [
+              "attributes/autovideo",
+              "attributes/videohls",
+              "attributes/smartlightbox",
+              "attributes/codehighlight"
+            ]
+          },
+          {
+            "group": "UI Components",
+            "pages": [
+              "attributes/modal",
+              "attributes/sliderdots",
+              "attributes/starrating",
+              "attributes/numbercount"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "attributes/copyclip",
+              "attributes/displayvalues",
+              "attributes/favcustom",
+              "attributes/inject",
+              "attributes/mirrorclick",
+              "attributes/queryparam",
+              "attributes/readtime",
+              "attributes/removequery",
+              "attributes/scrolldisable",
+              "attributes/socialshare"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/custom-attributes",
+              "advanced/api-reference",
+              "advanced/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Contributing",
+        "groups": [
+          {
+            "group": "Development",
+            "pages": [
+              "contributing/getting-started",
+              "contributing/architecture",
+              "contributing/testing",
+              "contributing/pull-requests"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "CMS Filtering & Sorting",
+    "Dynamic Search & Load More",
+    "Accordion & Tab Components",
+    "Form Enhancements",
+    "Custom Select & Range Inputs",
+    "Video & Lightbox Controls",
+    "Table of Contents Generator",
+    "Modal Dialogs",
+    "Social Sharing",
+    "Code Syntax Highlighting",
+    "URL Query Parameters",
+    "Copy to Clipboard",
+    "Star Ratings",
+    "Number Animations",
+    "Reading Time Calculator",
+    "Custom Favicon",
+    "HLS Video Streaming",
+    "Scroll Disable",
+    "Input Mirroring",
+    "Display Values",
+    "Form Submit Actions",
+    "Content Injection",
+    "Slider Dots Navigation",
+    "Click Mirroring",
+    "Query Parameter Removal",
+    "Input Active States",
+    "Auto Video Control"
+  ],
+  "publicApiSurface": [
+    "window.FinsweetAttributes",
+    "window.FinsweetAttributes.load()",
+    "window.FinsweetAttributes.push()",
+    "window.FinsweetAttributes.destroy()",
+    "window.FinsweetAttributes.modules",
+    "window.FinsweetAttributes.utils.fetchPage()",
+    "window.FinsweetAttributes.utils.attachExternalStylesheets()",
+    "fs-attributes-auto",
+    "fs-accordion",
+    "fs-autovideo",
+    "fs-codehighlight",
+    "fs-combobox",
+    "fs-copyclip",
+    "fs-displayvalues",
+    "fs-favcustom",
+    "fs-formsubmit",
+    "fs-inject",
+    "fs-inputactive",
+    "fs-inputcounter",
+    "fs-list",
+    "fs-mirrorclick",
+    "fs-mirrorinput",
+    "fs-modal",
+    "fs-numbercount",
+    "fs-queryparam",
+    "fs-rangeslider",
+    "fs-readtime",
+    "fs-removequery",
+    "fs-scrolldisable",
+    "fs-selectcustom",
+    "fs-sliderdots",
+    "fs-smartlightbox",
+    "fs-socialshare",
+    "fs-starrating",
+    "fs-toc",
+    "fs-videohls"
+  ]
+}
