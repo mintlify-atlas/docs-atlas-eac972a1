@@ -1,0 +1,180 @@
+---
+title: 'fs-inputactive'
+description: 'Set custom active CSS classes for Webflow form elements'
+icon: 'toggle-on'
+---
+
+## Overview
+
+The `fs-inputactive` attribute automatically adds and removes CSS classes on form input elements based on their active state. This enables custom styling for focused, filled, or active form fields.
+
+## Attribute Syntax
+
+The attribute uses the following syntax:
+
+```html
+fs-inputactive-activeclass="[class-name]"
+```
+
+## Settings
+
+### activeclass
+
+Defines a custom active class to be added to input elements when they are active (focused or have a value).
+
+**Default value:** `is-inputactive-active`
+
+```html
+<input 
+  type="text" 
+  fs-inputactive-activeclass="field-active"
+>
+```
+
+## Usage Examples
+
+<CodeGroup>
+
+```html Basic Usage
+<!-- Using default class -->
+<input type="text" name="email">
+
+<!-- The attribute automatically adds 'is-inputactive-active' -->
+<!-- when the field is focused or has a value -->
+```
+
+```html Custom Class Name
+<input 
+  type="text" 
+  name="username"
+  fs-inputactive-activeclass="input-filled"
+  placeholder="Enter username"
+>
+
+<!-- The 'input-filled' class will be added when active -->
+```
+
+```html Multiple Inputs
+<form>
+  <input 
+    type="text" 
+    name="first-name"
+    fs-inputactive-activeclass="active-field"
+  >
+  
+  <input 
+    type="text" 
+    name="last-name"
+    fs-inputactive-activeclass="active-field"
+  >
+  
+  <input 
+    type="email" 
+    name="email"
+    fs-inputactive-activeclass="active-field"
+  >
+</form>
+```
+
+```html Floating Label Pattern
+<div class="input-wrapper">
+  <input 
+    type="text" 
+    id="name"
+    fs-inputactive-activeclass="has-value"
+  >
+  <label for="name">Full Name</label>
+</div>
+
+<style>
+  .input-wrapper label {
+    position: absolute;
+    top: 12px;
+    transition: all 0.2s;
+  }
+  
+  .input-wrapper input.has-value + label,
+  .input-wrapper input:focus + label {
+    top: -8px;
+    font-size: 12px;
+    color: #0066ff;
+  }
+</style>
+```
+
+</CodeGroup>
+
+## How It Works
+
+The input active attribute:
+
+1. **Monitors all inputs** on the page for changes
+2. **Detects focus** and value changes on input fields
+3. **Adds the class** when an input is active (has focus or contains a value)
+4. **Removes the class** when an input becomes inactive (loses focus and is empty)
+5. **Works globally** - no need to specify individual inputs
+
+## CSS Styling Examples
+
+<CodeGroup>
+
+```css Default Class
+/* Style inputs with the default active class */
+input.is-inputactive-active {
+  border-color: #0066ff;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+}
+
+input.is-inputactive-active + label {
+  color: #0066ff;
+  font-weight: 600;
+}
+```
+
+```css Custom Class
+/* Style inputs with custom active class */
+input.field-active {
+  background-color: #f0f9ff;
+  border-color: #0066ff;
+}
+
+.input-wrapper:has(input.field-active) {
+  background-color: #ffffff;
+}
+```
+
+```css Animated Border
+input {
+  border: 2px solid #e5e7eb;
+  transition: border-color 0.2s ease;
+}
+
+input.is-inputactive-active {
+  border-color: #0066ff;
+  animation: pulse 0.3s ease;
+}
+
+@keyframes pulse {
+  0% { border-color: #e5e7eb; }
+  50% { border-color: #60a5fa; }
+  100% { border-color: #0066ff; }
+}
+```
+
+</CodeGroup>
+
+## Use Cases
+
+- **Floating labels** that move when an input has a value
+- **Visual feedback** for form field states
+- **Custom focus styles** beyond CSS :focus
+- **Persistent styling** for filled inputs
+- **Parent element styling** based on input state
+
+<Tip>
+This attribute works on all input types, including text, email, password, number, and more. The active state is determined by whether the input has focus or contains a value.
+</Tip>
+
+<Note>
+The attribute initializes on page load and automatically monitors all inputs, so you don't need to add attributes to individual input elements unless you want to customize the class name.
+</Note>

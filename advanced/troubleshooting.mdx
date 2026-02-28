@@ -1,0 +1,476 @@
+---
+title: 'Troubleshooting'
+description: 'Common issues and solutions when working with Finsweet Attributes'
+---
+
+This guide covers common issues you might encounter when using Finsweet Attributes and how to resolve them.
+
+## Loading Issues
+
+<AccordionGroup>
+  <Accordion title="Attribute not initializing">
+    **Symptoms:** Your Attribute doesn't seem to be working, even though the script is loaded.
+
+    **Possible causes:**
+
+    1. **Missing Attribute key in script tag**
+
+       Make sure you've added the Attribute key to your script tag:
+
+       ```html
+       <!-- ❌ Wrong - no attribute key -->
+       <script type="module" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js"></script>
+
+       <!-- ✅ Correct - includes fs-cmsload -->
+       <script type="module" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js" fs-cmsload></script>
+       ```
+
+    2. **Script tag not set to module type**
+
+       The script must have `type="module"`:
+
+       ```html
+       <script type="module" src="..."></script>
+       ```
+
+    3. **Script loaded before elements exist**
+
+       Place the script tag before the closing `</body>` tag to ensure the DOM is ready.
+
+    4. **Typo in Attribute key**
+
+       Verify the Attribute key matches exactly. It's case-sensitive:
+
+       ```html
+       <!-- ❌ Wrong -->
+       <script fs-cmsLoad></script>
+       
+       <!-- ✅ Correct -->
+       <script fs-cmsload></script>
+       ```
+  </Accordion>
+
+  <Accordion title="window.FinsweetAttributes is undefined">
+    **Symptoms:** You're trying to access the API, but `window.FinsweetAttributes` is `undefined`.
+
+    **Solutions:**
+
+    1. **Check script loading order**
+
+       Make sure the Attributes script loads before your custom scripts:
+
+       ```html
+       <!-- Attributes library -->
+       <script type="module" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js" fs-cmsload></script>
+
+       <!-- Your custom code -->
+       <script>
+         window.FinsweetAttributes?.push(['cmsload', callback]);
+       </script>
+       ```
+
+    2. **Initialize the array before using push()**
+
+       If you need to use `push()` before the library loads:
+
+       ```javascript
+       window.FinsweetAttributes ||= [];
+       window.FinsweetAttributes.push(['cmsload', callback]);
+       ```
+
+    3. **Wait for the library to load**
+
+       Use the optional chaining operator (`?.`) or check if it exists:
+
+       ```javascript
+       if (window.FinsweetAttributes) {
+         window.FinsweetAttributes.load('cmsload');
+       }
+       ```
+  </Accordion>
+
+  <Accordion title="Multiple instances loading">
+    **Symptoms:** Your Attribute is initializing multiple times.
+
+    **Cause:** You may have included the Attributes script tag multiple times.
+
+    **Solution:** Check your Webflow project settings and custom code for duplicate script tags. The library is designed to handle multiple script tags, but each should define different Attributes:
+
+    ```html
+    <!-- ✅ Correct - different Attributes -->
+    <script type="module" src="..." fs-cmsload></script>
+    <script type="module" src="..." fs-scrolldisable></script>
+
+    <!-- ❌ Avoid - same Attribute twice -->
+    <script type="module" src="..." fs-cmsload></script>
+    <script type="module" src="..." fs-cmsload></script>
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Development Issues
+
+<AccordionGroup>
+  <Accordion title="Local development server not working">
+    **Symptoms:** Running `pnpm dev` fails or the server doesn't start.
+
+    **Solutions:**
+
+    1. **Ensure pnpm is installed**
+
+       ```bash
+       pnpm --version
+       ```
+
+       If not installed, [install pnpm](https://pnpm.io/installation).
+
+    2. **Install dependencies**
+
+       ```bash
+       pnpm install
+       ```
+
+    3. **Check Node.js version**
+
+       Ensure you're using Node.js v18 or higher:
+
+       ```bash
+       node --version
+       ```
+
+    4. **Clear pnpm cache**
+
+       ```bash
+       pnpm store prune
+       pnpm install
+       ```
+  </Accordion>
+
+  <Accordion title="TypeScript errors in development">
+    **Symptoms:** Type errors when building or running type checks.
+
+    **Solutions:**
+
+    1. **Run type checking**
+
+       ```bash
+       pnpm check
+       ```
+
+    2. **Ensure types are exported correctly**
+
+       Import types from `@finsweet/attributes-utils`:
+
+       ```typescript
+       import type {
+         FinsweetAttributeInit,
+         AttributeElements,
+         AttributeSettings,
+       } from '@finsweet/attributes-utils';
+       ```
+
+    3. **Rebuild the project**
+
+       ```bash
+       pnpm build
+       ```
+  </Accordion>
+
+  <Accordion title="Tests failing">
+    **Symptoms:** Tests fail when running `pnpm test`.
+
+    **Solutions:**
+
+    1. **Run tests in watch mode**
+
+       ```bash
+       pnpm test -- --watch
+       ```
+
+    2. **Check test file location**
+
+       Tests should be in `packages/attributes/tests/`.
+
+    3. **Verify test setup**
+
+       Ensure your test imports the correct modules and mocks Webflow if needed.
+  </Accordion>
+</AccordionGroup>
+
+## Runtime Issues
+
+<AccordionGroup>
+  <Accordion title="Attribute not finding elements">
+    **Symptoms:** Your Attribute loads but doesn't detect elements with the correct attributes.
+
+    **Solutions:**
+
+    1. **Check attribute syntax**
+
+       Ensure attributes follow the correct pattern:
+
+       ```html
+       <!-- ✅ Correct -->
+       <div fs-cmsload-element="list"></div>
+
+       <!-- ❌ Wrong - missing hyphen -->
+       <div fs-cmsloadelement="list"></div>
+
+       <!-- ❌ Wrong - wrong separator -->
+       <div fs-cmsload_element="list"></div>
+       ```
+
+    2. **Verify element exists when Attribute loads**
+
+       If elements are added dynamically, you may need to restart the Attribute:
+
+       ```javascript
+       // After adding new elements to DOM
+       await window.FinsweetAttributes.modules.cmsload?.restart();
+       ```
+
+    3. **Check for typos in element names**
+
+       Element names must match exactly what the Attribute expects.
+  </Accordion>
+
+  <Accordion title="Conflicts with other scripts">
+    **Symptoms:** Attributes work when tested alone but fail when other scripts are present.
+
+    **Solutions:**
+
+    1. **Check for JavaScript errors**
+
+       Open browser DevTools (F12) and check the Console for errors.
+
+    2. **Load Attributes before other scripts**
+
+       Place the Attributes script tag higher in your HTML.
+
+    3. **Use destroy() before reinitializing**
+
+       If you're dynamically loading content:
+
+       ```javascript
+       // Destroy old instance
+       window.FinsweetAttributes.modules.cmsload?.destroy();
+       
+       // Load new content
+       // ...
+       
+       // Restart Attribute
+       await window.FinsweetAttributes.modules.cmsload?.restart();
+       ```
+  </Accordion>
+
+  <Accordion title="Webflow interactions conflicting">
+    **Symptoms:** Webflow IX2 interactions don't work properly with Attributes.
+
+    **Cause:** Attributes that manipulate the DOM may interfere with Webflow's interaction engine.
+
+    **Solution:** In your custom Attribute, wait for Webflow to be ready:
+
+    ```typescript
+    import { waitWebflowReady } from '@finsweet/attributes-utils';
+
+    export const init = async () => {
+      await waitWebflowReady();
+      // Your code here
+    };
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Performance Issues
+
+<AccordionGroup>
+  <Accordion title="Slow page load with multiple Attributes">
+    **Symptoms:** Page takes a long time to load when using several Attributes.
+
+    **Solutions:**
+
+    1. **Use dynamic loading**
+
+       Instead of loading all Attributes upfront, load them on-demand:
+
+       ```javascript
+       // Load only when needed
+       document.querySelector('#trigger').addEventListener('click', async () => {
+         await window.FinsweetAttributes.load('accordion');
+       });
+       ```
+
+    2. **Enable auto-loading only for used Attributes**
+
+       Instead of `fs-attributes-auto`, explicitly list the Attributes you need:
+
+       ```html
+       <script type="module" src="..." fs-cmsload fs-scrolldisable></script>
+       ```
+
+    3. **Check for redundant initializations**
+
+       Ensure you're not reloading Attributes unnecessarily.
+  </Accordion>
+
+  <Accordion title="Memory leaks">
+    **Symptoms:** Browser memory usage keeps increasing.
+
+    **Cause:** Event listeners or observers not being cleaned up.
+
+    **Solutions:**
+
+    1. **Always implement destroy()**
+
+       When creating custom Attributes, return a `destroy` function:
+
+       ```typescript
+       export const init = async () => {
+         const handleClick = () => { /* ... */ };
+         button.addEventListener('click', handleClick);
+
+         return {
+           destroy: () => {
+             button.removeEventListener('click', handleClick);
+           }
+         };
+       };
+       ```
+
+    2. **Use AbortController for event listeners**
+
+       ```typescript
+       const controller = new AbortController();
+
+       button.addEventListener('click', handler, {
+         signal: controller.signal
+       });
+
+       return {
+         destroy: () => controller.abort()
+       };
+       ```
+
+    3. **Disconnect observers**
+
+       ```typescript
+       const observer = new MutationObserver(callback);
+       observer.observe(element, options);
+
+       return {
+         destroy: () => observer.disconnect()
+       };
+       ```
+  </Accordion>
+</AccordionGroup>
+
+## Debugging Tips
+
+### Enable Verbose Logging
+
+Add console logs to track Attribute lifecycle:
+
+```typescript
+export const init = async () => {
+  console.log('[MyAttr] Initializing...');
+  
+  await waitWebflowReady();
+  console.log('[MyAttr] Webflow ready');
+  
+  // Your code...
+  
+  console.log('[MyAttr] Initialization complete');
+  
+  return {
+    destroy: () => {
+      console.log('[MyAttr] Destroying...');
+    }
+  };
+};
+```
+
+### Check Attribute Status
+
+Inspect the current state of Attributes:
+
+```javascript
+// Check which Attributes are loaded
+console.log('Loaded:', Array.from(window.FinsweetAttributes.process));
+
+// Check available modules
+console.log('Modules:', Object.keys(window.FinsweetAttributes.modules));
+
+// Check library version
+console.log('Version:', window.FinsweetAttributes.version);
+```
+
+### Verify DOM Attributes
+
+Use browser DevTools to inspect elements:
+
+1. Right-click element → Inspect
+2. Check that attributes are spelled correctly
+3. Verify attribute values match expected format
+
+### Test in Isolation
+
+Create a minimal test page with just the Attribute and essential code:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test</title>
+</head>
+<body>
+  <div fs-cmsload-element="list"></div>
+  
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js" fs-cmsload></script>
+</body>
+</html>
+```
+
+## Getting Help
+
+If you're still experiencing issues:
+
+<CardGroup cols={2}>
+  <Card title="GitHub Issues" icon="github" href="https://github.com/finsweet/attributes/issues">
+    Report bugs or request features
+  </Card>
+  <Card title="Finsweet Forum" icon="comments" href="https://forum.finsweet.com">
+    Ask questions and get community support
+  </Card>
+  <Card title="API Reference" icon="code" href="/advanced/api-reference">
+    Review the complete API documentation
+  </Card>
+  <Card title="Custom Attributes" icon="puzzle-piece" href="/advanced/custom-attributes">
+    Learn about creating custom solutions
+  </Card>
+</CardGroup>
+
+## Common Error Messages
+
+<AccordionGroup>
+  <Accordion title="'FinsweetAttributes' is not defined">
+    The Attributes library hasn't loaded yet. Use optional chaining:
+
+    ```javascript
+    window.FinsweetAttributes?.load('cmsload');
+    ```
+  </Accordion>
+
+  <Accordion title="Module not found">
+    The Attribute package may not be published or the key is incorrect. Verify the Attribute key matches an existing package.
+  </Accordion>
+
+  <Accordion title="Cannot read property 'destroy' of undefined">
+    The Attribute module hasn't been loaded. Check that the Attribute initialized successfully:
+
+    ```javascript
+    if (window.FinsweetAttributes?.modules.cmsload) {
+      window.FinsweetAttributes.modules.cmsload.destroy();
+    }
+    ```
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,244 @@
+---
+title: 'fs-selectcustom'
+description: 'Create custom Select Dropdown components inside Webflow'
+icon: 'square-caret-down'
+---
+
+## Overview
+
+The `fs-selectcustom` attribute transforms standard Webflow dropdowns into fully customizable select components with rich styling options and enhanced user experience.
+
+## Attribute Syntax
+
+The attribute uses the following syntax:
+
+```html
+fs-selectcustom-element="[element-type]"
+```
+
+## Elements
+
+### dropdown
+
+Defines the dropdown element that contains the custom select component.
+
+```html
+<div fs-selectcustom-element="dropdown">
+  <!-- Dropdown content -->
+</div>
+```
+
+### label
+
+Defines the label that displays the currently selected option.
+
+```html
+<div fs-selectcustom-element="label">
+  Select an option
+</div>
+```
+
+### clear
+
+Defines an option that will remove the selected value and reset the select.
+
+```html
+<a fs-selectcustom-element="clear">Clear selection</a>
+```
+
+## Settings
+
+### hideinitial
+
+Defines if the reset option should be hidden whenever there isn't an active selection.
+
+```html
+<div 
+  fs-selectcustom-element="dropdown"
+  fs-selectcustom-hideinitial="true"
+>
+  <!-- Dropdown content -->
+</div>
+```
+
+## Usage Examples
+
+<CodeGroup>
+
+```html Basic Custom Select
+<div fs-selectcustom-element="dropdown">
+  <!-- Selected label -->
+  <div fs-selectcustom-element="label">
+    Choose a color
+  </div>
+  
+  <!-- Dropdown toggle -->
+  <button class="dropdown-toggle">▼</button>
+  
+  <!-- Dropdown list -->
+  <div class="dropdown-list">
+    <a href="#" data-value="red">Red</a>
+    <a href="#" data-value="blue">Blue</a>
+    <a href="#" data-value="green">Green</a>
+  </div>
+</div>
+```
+
+```html With Clear Option
+<div 
+  fs-selectcustom-element="dropdown"
+  fs-selectcustom-hideinitial="true"
+>
+  <div fs-selectcustom-element="label">
+    Select a size
+  </div>
+  
+  <div class="dropdown-list">
+    <a href="#" data-value="small">Small</a>
+    <a href="#" data-value="medium">Medium</a>
+    <a href="#" data-value="large">Large</a>
+    <a href="#" data-value="xl">Extra Large</a>
+    
+    <!-- Clear option (hidden initially) -->
+    <a 
+      href="#" 
+      fs-selectcustom-element="clear"
+      class="clear-option"
+    >
+      Clear selection
+    </a>
+  </div>
+</div>
+```
+
+```html Country Selector
+<form>
+  <div fs-selectcustom-element="dropdown">
+    <label>Select your country</label>
+    
+    <div fs-selectcustom-element="label" class="selected-country">
+      Choose a country
+    </div>
+    
+    <div class="dropdown-toggle">▾</div>
+    
+    <div class="dropdown-menu">
+      <a href="#" data-value="us">🇺🇸 United States</a>
+      <a href="#" data-value="uk">🇬🇧 United Kingdom</a>
+      <a href="#" data-value="ca">🇨🇦 Canada</a>
+      <a href="#" data-value="au">🇦🇺 Australia</a>
+      <a href="#" data-value="de">🇩🇪 Germany</a>
+      
+      <a fs-selectcustom-element="clear" class="reset-link">
+        Reset
+      </a>
+    </div>
+  </div>
+</form>
+```
+
+```html Styled Options with Icons
+<div 
+  fs-selectcustom-element="dropdown"
+  class="custom-select"
+>
+  <div fs-selectcustom-element="label" class="select-label">
+    <span class="icon">📱</span>
+    <span class="text">Select device</span>
+  </div>
+  
+  <div class="dropdown-list">
+    <a href="#" data-value="mobile">
+      <span class="icon">📱</span>
+      Mobile
+    </a>
+    <a href="#" data-value="tablet">
+      <span class="icon">💻</span>
+      Tablet
+    </a>
+    <a href="#" data-value="desktop">
+      <span class="icon">🖥️</span>
+      Desktop
+    </a>
+    
+    <a fs-selectcustom-element="clear">
+      ✕ Clear
+    </a>
+  </div>
+</div>
+```
+
+```html Multiple Selects
+<!-- Select 1: Category -->
+<div fs-selectcustom="1">
+  <div fs-selectcustom-element="dropdown">
+    <div fs-selectcustom-element="label">Category</div>
+    <div class="dropdown-list">
+      <a href="#">Electronics</a>
+      <a href="#">Clothing</a>
+      <a href="#">Books</a>
+    </div>
+  </div>
+</div>
+
+<!-- Select 2: Sort Order -->
+<div fs-selectcustom="2">
+  <div fs-selectcustom-element="dropdown">
+    <div fs-selectcustom-element="label">Sort by</div>
+    <div class="dropdown-list">
+      <a href="#">Price: Low to High</a>
+      <a href="#">Price: High to Low</a>
+      <a href="#">Newest</a>
+    </div>
+  </div>
+</div>
+```
+
+</CodeGroup>
+
+## How It Works
+
+1. **Initializes** on Webflow dropdown elements with the `dropdown` attribute
+2. **Waits for** the `fs-list` attribute to load (dependency)
+3. **Populates options** from the dropdown list items
+4. **Updates label** when an option is clicked
+5. **Tracks selection** state and manages option visibility
+6. **Handles keyboard navigation** (Space, Tab, Arrow keys)
+7. **Clears selection** when the clear element is clicked
+8. **Hides/shows** clear option based on `hideinitial` setting
+
+## Keyboard Navigation
+
+The custom select supports keyboard controls:
+
+- **Space** - Toggle dropdown open/closed
+- **Tab** - Navigate between elements
+- **Arrow Up** - Navigate to previous option
+- **Arrow Down** - Navigate to next option
+- **Enter** - Select focused option
+- **Escape** - Close dropdown
+
+## Dependencies
+
+This attribute requires the `fs-list` attribute to be loaded first, as it depends on list functionality for option management.
+
+<Note>
+The custom select works with Webflow's native dropdown component and enhances it with additional functionality while maintaining the design you create in Webflow.
+</Note>
+
+<Tip>
+Use the `hideinitial` setting to create cleaner UIs where the clear option only appears after a user makes a selection.
+</Tip>
+
+## Accessibility
+
+The attribute includes built-in accessibility features:
+
+- Full keyboard navigation support
+- ARIA attributes for screen readers
+- Focus management
+- Semantic HTML structure
+
+<Warning>
+Ensure your dropdown options use anchor (`<a>`) tags with appropriate `href` attributes for proper Webflow dropdown functionality.
+</Warning>

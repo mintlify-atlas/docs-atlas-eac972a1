@@ -1,0 +1,369 @@
+---
+title: 'API Reference'
+description: 'Complete reference for the window.FinsweetAttributes JavaScript API'
+---
+
+The Finsweet Attributes library exposes a global `window.FinsweetAttributes` object that provides programmatic access to all Attribute solutions.
+
+## Overview
+
+The API allows you to:
+- Load Attributes dynamically
+- Run callbacks when Attributes finish loading
+- Access utility functions
+- Destroy and restart Attribute instances
+
+## Global Object
+
+### window.FinsweetAttributes
+
+The main API object with the following structure:
+
+```typescript
+interface FinsweetAttributes {
+  version: string;
+  scripts: HTMLScriptElement[];
+  modules: { [key: string]: FinsweetAttributeControls };
+  process: Set<string>;
+  utils: {
+    fetchPage: (url: string) => Promise<Document>;
+    attachExternalStylesheets: (doc: Document) => void;
+  };
+  load: (attribute: string) => Promise<any> | undefined;
+  push: (...args: [string, (value: any) => void][]) => void;
+  destroy?: () => void;
+}
+```
+
+## Properties
+
+<ParamField path="version" type="string">
+  The current version of the Finsweet Attributes library.
+
+  ```javascript
+  console.log(window.FinsweetAttributes.version); // "2.0.0"
+  ```
+</ParamField>
+
+<ParamField path="scripts" type="HTMLScriptElement[]">
+  An array of script tags that loaded the Attributes library. Multiple scripts may exist if the library is imported multiple times.
+
+  ```javascript
+  console.log(window.FinsweetAttributes.scripts.length);
+  ```
+</ParamField>
+
+<ParamField path="modules" type="object">
+  An object containing controls for each loaded Attribute solution. Keys are Attribute names (e.g., `'cmsload'`, `'scrolldisable'`).
+
+  ```javascript
+  // Access the CMS Load attribute controls
+  const cmsload = window.FinsweetAttributes.modules.cmsload;
+  ```
+
+  Each module has the following structure:
+
+  <Expandable title="Module Structure">
+    <ParamField path="version" type="string">
+      The version of this specific Attribute.
+    </ParamField>
+
+    <ParamField path="loading" type="Promise<any>">
+      A promise that resolves when the Attribute has fully loaded and initialized.
+    </ParamField>
+
+    <ParamField path="destroy" type="() => void">
+      Destroys the Attribute instance and removes all event listeners and side effects.
+
+      ```javascript
+      window.FinsweetAttributes.modules.cmsload.destroy();
+      ```
+    </ParamField>
+
+    <ParamField path="restart" type="() => Promise<any>">
+      Destroys and reinitializes the Attribute.
+
+      ```javascript
+      await window.FinsweetAttributes.modules.cmsload.restart();
+      ```
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+<ParamField path="process" type="Set<string>">
+  A Set containing the keys of Attributes that are currently running or have been initialized.
+
+  ```javascript
+  if (window.FinsweetAttributes.process.has('cmsload')) {
+    console.log('CMS Load is running');
+  }
+  ```
+</ParamField>
+
+<ParamField path="utils" type="object">
+  Utility functions provided by the library.
+
+  <Expandable title="Available Utilities">
+    <ParamField path="fetchPage" type="(url: string) => Promise<Document>">
+      Fetches an HTML page and returns it as a parsed Document object.
+
+      ```javascript
+      const doc = await window.FinsweetAttributes.utils.fetchPage('/page-2');
+      const title = doc.querySelector('title').textContent;
+      ```
+    </ParamField>
+
+    <ParamField path="attachExternalStylesheets" type="(doc: Document) => void">
+      Attaches all external stylesheets from a Document to the current page. Useful when loading content dynamically.
+
+      ```javascript
+      const doc = await window.FinsweetAttributes.utils.fetchPage('/page-2');
+      window.FinsweetAttributes.utils.attachExternalStylesheets(doc);
+      ```
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+## Methods
+
+### load()
+
+Dynamically loads an Attribute solution at runtime.
+
+<ParamField path="attribute" type="string" required>
+  The Attribute key to load (e.g., `'cmsload'`, `'scrolldisable'`, `'accordion'`).
+</ParamField>
+
+<ParamField returns="Promise<any> | undefined">
+  Returns a Promise that resolves when the Attribute has loaded, or `undefined` if the Attribute is already loading.
+</ParamField>
+
+```javascript
+// Load CMS Load dynamically
+await window.FinsweetAttributes.load('cmsload');
+console.log('CMS Load has been loaded and initialized');
+```
+
+<Note>
+  If an Attribute is already loading or has been loaded, calling `load()` again will not reload it. Each Attribute is only initialized once.
+</Note>
+
+### push()
+
+Registers one or more callbacks to run after specific Attributes have loaded. This is useful for executing code that depends on an Attribute being ready.
+
+<ParamField path="...args" type="[string, (value: any) => void][]" required>
+  One or more tuples containing:
+  1. The Attribute key (string)
+  2. A callback function to execute when the Attribute is ready
+</ParamField>
+
+```javascript
+// Single callback
+window.FinsweetAttributes.push([
+  'cmsload',
+  (result) => {
+    console.log('CMS Load is ready!', result);
+  }
+]);
+
+// Multiple callbacks
+window.FinsweetAttributes.push(
+  ['cmsload', (result) => console.log('CMS Load ready', result)],
+  ['scrolldisable', (result) => console.log('Scroll Disable ready', result)]
+);
+```
+
+<Warning>
+  If you call `push()` before the Attributes library is loaded, you need to initialize the array first:
+
+  ```javascript
+  window.FinsweetAttributes ||= [];
+  window.FinsweetAttributes.push(['cmsload', callback]);
+  ```
+</Warning>
+
+### destroy()
+
+Destroys all running Attribute instances and removes all event listeners and side effects.
+
+```javascript
+// Clean up all Attributes
+window.FinsweetAttributes.destroy();
+```
+
+<Note>
+  This calls the `destroy()` method on each individual Attribute module. Attributes that don't implement a destroy function will be skipped.
+</Note>
+
+## Usage Examples
+
+### Running Code After an Attribute Loads
+
+If you need to execute code after an Attribute has initialized:
+
+```javascript
+window.FinsweetAttributes ||= [];
+window.FinsweetAttributes.push([
+  'cmsload',
+  (result) => {
+    // CMS Load is ready
+    console.log('CMS content has been loaded');
+    
+    // Access the result value if the Attribute returns one
+    console.log(result);
+  }
+]);
+```
+
+### Loading an Attribute Dynamically
+
+You can load Attributes on-demand instead of including them in the script tag:
+
+```javascript
+// Load the Accordion attribute when needed
+const loadAccordion = async () => {
+  await window.FinsweetAttributes.load('accordion');
+  console.log('Accordion is now active');
+};
+
+// Call when user interacts with something
+document.querySelector('#show-faq').addEventListener('click', loadAccordion);
+```
+
+### Restarting an Attribute
+
+If you need to reinitialize an Attribute (e.g., after adding new content to the DOM):
+
+```javascript
+// Restart CMS Load to pick up new elements
+await window.FinsweetAttributes.modules.cmsload?.restart();
+```
+
+### Destroying and Cleaning Up
+
+When you need to remove all Attributes (e.g., in a single-page application):
+
+```javascript
+// Clean up when navigating away
+const cleanup = () => {
+  window.FinsweetAttributes.destroy();
+  console.log('All Attributes have been destroyed');
+};
+
+// Use in your framework's unmount/destroy lifecycle
+component.onDestroy(cleanup);
+```
+
+### Checking if an Attribute is Running
+
+```javascript
+if (window.FinsweetAttributes?.process.has('cmsload')) {
+  console.log('CMS Load is currently running');
+} else {
+  console.log('CMS Load is not active');
+}
+```
+
+### Accessing Attribute Versions
+
+```javascript
+// Library version
+console.log('Library:', window.FinsweetAttributes.version);
+
+// Individual Attribute versions
+console.log('CMS Load:', window.FinsweetAttributes.modules.cmsload?.version);
+console.log('Accordion:', window.FinsweetAttributes.modules.accordion?.version);
+```
+
+## TypeScript Support
+
+If you're using TypeScript, the library exports full type definitions:
+
+```typescript
+import type {
+  FinsweetAttributes,
+  FinsweetAttributeControls,
+  FinsweetAttributeKey,
+  FinsweetAttributesCallback,
+} from '@finsweet/attributes-utils';
+
+// Typed access
+const attributes: FinsweetAttributes = window.FinsweetAttributes;
+
+// Typed callback
+const callback: FinsweetAttributesCallback = [
+  'cmsload',
+  (result: any) => {
+    console.log(result);
+  }
+];
+
+window.FinsweetAttributes.push(callback);
+```
+
+## Integration with Frameworks
+
+### React
+
+```jsx
+import { useEffect } from 'react';
+
+function App() {
+  useEffect(() => {
+    // Load Attributes when component mounts
+    window.FinsweetAttributes?.load('cmsload');
+
+    // Cleanup when component unmounts
+    return () => {
+      window.FinsweetAttributes?.modules.cmsload?.destroy();
+    };
+  }, []);
+
+  return <div>Your app</div>;
+}
+```
+
+### Vue
+
+```vue
+<script setup>
+import { onMounted, onUnmounted } from 'vue';
+
+onMounted(async () => {
+  await window.FinsweetAttributes?.load('cmsload');
+  console.log('CMS Load ready');
+});
+
+onUnmounted(() => {
+  window.FinsweetAttributes?.modules.cmsload?.destroy();
+});
+</script>
+```
+
+### Svelte
+
+```svelte
+<script>
+  import { onMount, onDestroy } from 'svelte';
+
+  onMount(async () => {
+    await window.FinsweetAttributes?.load('cmsload');
+  });
+
+  onDestroy(() => {
+    window.FinsweetAttributes?.modules.cmsload?.destroy();
+  });
+</script>
+```
+
+## Related Resources
+
+<CardGroup cols={2}>
+  <Card title="Creating Custom Attributes" icon="puzzle-piece" href="/advanced/custom-attributes">
+    Learn how to build your own Attribute solutions
+  </Card>
+  <Card title="Troubleshooting" icon="wrench" href="/advanced/troubleshooting">
+    Common issues and solutions
+  </Card>
+</CardGroup>

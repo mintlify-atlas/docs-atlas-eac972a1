@@ -1,0 +1,163 @@
+---
+title: Installation
+description: Learn how to install Attributes by Finsweet in your project using CDN or npm.
+---
+
+Attributes can be installed in two ways: via CDN for quick setup in Webflow, or via npm for JavaScript projects.
+
+## CDN installation (recommended for Webflow)
+
+The fastest way to get started is to add the CDN script to your Webflow project.
+
+<Steps>
+  <Step title="Choose your loading strategy">
+    Attributes supports two loading strategies:
+    
+    **Option 1: Load specific attributes** (recommended)
+    
+    Only load the attributes you need for better performance:
+
+    ```html
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js"
+      fs-copyclip
+      fs-modal
+    ></script>
+    ```
+
+    Add `fs-{attribute-name}` as attributes to load specific solutions.
+
+    **Option 2: Auto-load all used attributes**
+    
+    Automatically detect and load attributes used on your page:
+
+    ```html
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js"
+      fs-attributes-auto="true"
+    ></script>
+    ```
+
+    <Note>
+      The `fs-attributes-auto` option scans your page for any `fs-*` attributes and loads the corresponding modules. While convenient, it may load unused attributes if you have attributes in hidden elements.
+    </Note>
+  </Step>
+
+  <Step title="Add the script to Webflow">
+    1. In your Webflow project, go to **Project Settings** > **Custom Code**
+    2. Paste your chosen script into the **Footer Code** section
+    3. Click **Save Changes**
+    4. Publish your site
+
+    <Tip>
+      Add the script to the footer (not the header) to ensure the DOM is fully loaded before Attributes initializes.
+    </Tip>
+  </Step>
+
+  <Step title="Start using attributes">
+    You can now add attributes to your elements! For example:
+
+    ```html
+    <button fs-copyclip-click fs-copyclip-text="Hello World">
+      Copy to Clipboard
+    </button>
+    ```
+
+    The attribute will automatically initialize when the page loads.
+  </Step>
+</Steps>
+
+## npm installation (for developers)
+
+For JavaScript projects or custom Webflow builds, you can install Attributes via npm.
+
+<Steps>
+  <Step title="Install the package">
+    <CodeGroup>
+      ```bash npm
+      npm install @finsweet/attributes
+      ```
+
+      ```bash pnpm
+      pnpm add @finsweet/attributes
+      ```
+
+      ```bash yarn
+      yarn add @finsweet/attributes
+      ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Import and use">
+    Import the main library in your JavaScript:
+
+    ```javascript
+    import '@finsweet/attributes';
+    ```
+
+    This will automatically initialize all attributes found on the page.
+
+    <Note>
+      When using npm, Attributes automatically detects all `fs-*` attributes in your HTML and loads the corresponding modules.
+    </Note>
+  </Step>
+
+  <Step title="Load specific attributes programmatically">
+    You can also load specific attributes on demand:
+
+    ```javascript
+    // Load individual attributes
+    window.FinsweetAttributes.load('modal');
+    window.FinsweetAttributes.load('copyclip');
+
+    // Execute callback when attribute is ready
+    window.FinsweetAttributes.push(
+      ['modal', (result) => {
+        console.log('Modal attribute loaded', result);
+      }]
+    );
+    ```
+  </Step>
+</Steps>
+
+## Version pinning
+
+<Warning>
+  For production sites, we recommend pinning to a specific version to avoid unexpected breaking changes.
+</Warning>
+
+Instead of using `@2`, specify the exact version:
+
+```html
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2.6.29/attributes.js"
+  fs-modal
+  fs-copyclip
+></script>
+```
+
+Check the [latest version on npm](https://www.npmjs.com/package/@finsweet/attributes) or [GitHub releases](https://github.com/finsweet/attributes/releases).
+
+## Verifying installation
+
+To verify Attributes is loaded correctly:
+
+1. Open your browser's developer console (F12)
+2. Type: `window.FinsweetAttributes`
+3. You should see an object with version, modules, and other properties
+
+You can check the version:
+
+```javascript
+console.log(window.FinsweetAttributes.version);
+// Output: "2.6.29"
+```
+
+## Next steps
+
+<Card title="Quickstart tutorial" icon="bolt" href="/quickstart">
+  Ready to build your first feature? Follow our quickstart guide to create a copy-to-clipboard button in 5 minutes.
+</Card>

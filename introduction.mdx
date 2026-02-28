@@ -1,0 +1,96 @@
+---
+title: Introduction to Attributes
+description: Free powerful features for your site with simple HTML attributes. Add filters, sort, load, search, modals, and more to Webflow without complex code.
+---
+
+<img
+  src="https://cdn.prod.website-files.com/648b0184fc925cdf643d8b74/681bae7059f00e0e5d4e5c97_banner-attributes.png"
+  alt="Attributes by Finsweet"
+/>
+
+## What is Attributes?
+
+Attributes is an open source JavaScript library of solutions for adding filters, sort, load & search options, CMS tabs & sliders—and more—to Webflow using simple HTML attributes.
+
+Instead of writing complex JavaScript, you simply add HTML attributes to your Webflow elements. Attributes handles all the heavy lifting, from DOM manipulation to event handling, giving you powerful functionality with minimal effort.
+
+## Why use Attributes?
+
+<CardGroup cols={2}>
+  <Card title="No code required" icon="wand-magic-sparkles">
+    Add powerful features to your Webflow site using simple HTML attributes. No JavaScript knowledge needed.
+  </Card>
+  <Card title="Production ready" icon="rocket">
+    Used by thousands of Webflow sites worldwide. Battle-tested, maintained, and actively developed.
+  </Card>
+  <Card title="Open source" icon="code-branch">
+    Fully open source under Apache 2.0. Inspect the code, contribute features, or report issues on GitHub.
+  </Card>
+  <Card title="Modular design" icon="cube">
+    Load only the attributes you need. Each solution is independent and optimized for performance.
+  </Card>
+</CardGroup>
+
+## Available solutions
+
+Attributes provides 28 individual solutions that you can mix and match:
+
+- **CMS List** - Filter, sort, search, and load more items in CMS lists
+- **Modal** - Create accessible modal dialogs with custom animations
+- **Copy Clip** - Copy text to clipboard with one click
+- **Accordion** - Build accessible accordion components
+- **Table of Contents** - Auto-generate navigation from headings
+- **Form Submit** - Enhanced form submission handling
+- **Smart Lightbox** - Advanced lightbox functionality
+- **Social Share** - Share content to social media
+- **And 20 more...**
+
+<Note>
+  Each attribute is a separate module that can be loaded individually or as part of the complete library.
+</Note>
+
+## Get started
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Learn how to add Attributes to your Webflow project using CDN or npm.
+  </Card>
+  <Card title="Quickstart" icon="bolt" href="/quickstart">
+    Build your first feature in 5 minutes with a step-by-step tutorial.
+  </Card>
+</CardGroup>
+
+## How it works
+
+Attributes uses a simple attribute-based API. Here's a quick example using the Modal attribute:
+
+```html
+<!-- Modal trigger button -->
+<button fs-modal-open="my-modal">Open Modal</button>
+
+<!-- Modal element -->
+<div fs-modal="my-modal" style="display: none;">
+  <h2>Welcome!</h2>
+  <p>This is a modal dialog.</p>
+  <button fs-modal-close>Close</button>
+</div>
+```
+
+That's it! Attributes automatically handles:
+- Opening and closing the modal
+- Focus management and accessibility
+- Keyboard navigation (ESC to close)
+- Background scroll locking
+- Animation states
+
+## Support and community
+
+Need help or have questions?
+
+- **Documentation** - Comprehensive guides for each attribute
+- **Forum** - Get support at [forum.finsweet.com](https://forum.finsweet.com/)
+- **GitHub** - Report issues or contribute at [github.com/finsweet/attributes](https://github.com/finsweet/attributes)
+
+<Tip>
+  The issue list on GitHub is exclusively for bugs and feature requests. For questions and support, please use the Finsweet forum.
+</Tip>

@@ -1,0 +1,417 @@
+---
+title: 'Number Count'
+description: 'Create a number count animation in Webflow'
+icon: 'hashtag'
+---
+
+The `fs-numbercount` attribute creates animated number counting effects that trigger when elements enter the viewport.
+
+## Overview
+
+Number Count animates numbers from a start value to an end value with:
+
+- Automatic animation trigger on viewport intersection
+- Customizable start and end values
+- Configurable animation duration
+- Optional number formatting with locales
+- Adjustable intersection threshold
+- Accessibility support
+
+## Basic Usage
+
+### Simple Counter
+
+Animate a number when it enters the viewport:
+
+<CodeGroup>
+
+```html Basic Counter
+<!-- Number will animate from 0 to 100 -->
+<div fs-numbercount="number">100</div>
+```
+
+```html Custom Start Value
+<!-- Animate from 50 to 200 -->
+<div 
+  fs-numbercount="number"
+  fs-numbercount-start="50"
+>200</div>
+```
+
+```html Custom Duration
+<!-- Animate over 2 seconds (2000ms) -->
+<div 
+  fs-numbercount="number"
+  fs-numbercount-duration="2000"
+>500</div>
+```
+
+```html Custom End Value
+<!-- Specify end value via attribute -->
+<div 
+  fs-numbercount="number"
+  fs-numbercount-start="0"
+  fs-numbercount-end="1500"
+>1,500</div>
+```
+
+</CodeGroup>
+
+<Note>
+By default, the number count starts at 0 and animates to the number displayed in the element's text content. You can customize both values using attributes.
+</Note>
+
+## Attribute Reference
+
+### Element Attributes
+
+| Attribute | Value | Description |
+|-----------|-------|-------------|
+| `fs-numbercount` | `number` | Defines an element with a number to be animated |
+
+### Settings Attributes
+
+| Attribute | Values | Default | Description |
+|-----------|--------|---------|-------------|
+| `fs-numbercount-start` | Number | `0` | Starting number for the animation |
+| `fs-numbercount-end` | Number | Auto-detected | Ending number (extracted from element text if not specified) |
+| `fs-numbercount-duration` | Number (milliseconds) | `1000` | Animation duration |
+| `fs-numbercount-threshold` | Number (0-100) | `25` | Percentage of element visible before triggering (0-100) |
+| `fs-numbercount-locale` | Locale code or `auto` | - | Format number with locale-specific separators |
+
+## Number Formatting
+
+### Locale-Based Formatting
+
+Format numbers according to locale standards:
+
+<CodeGroup>
+
+```html US Format
+<!-- 1,234,567.89 -->
+<div 
+  fs-numbercount="number"
+  fs-numbercount-end="1234567.89"
+  fs-numbercount-locale="en-US"
+>1234567.89</div>
+```
+
+```html German Format
+<!-- 1.234.567,89 -->
+<div 
+  fs-numbercount="number"
+  fs-numbercount-end="1234567.89"
+  fs-numbercount-locale="de-DE"
+>1234567.89</div>
+```
+
+```html French Format
+<!-- 1 234 567,89 -->
+<div 
+  fs-numbercount="number"
+  fs-numbercount-end="1234567.89"
+  fs-numbercount-locale="fr-FR"
+>1234567.89</div>
+```
+
+```html Auto-Detect Browser Locale
+<!-- Uses visitor's browser locale -->
+<div 
+  fs-numbercount="number"
+  fs-numbercount-end="1234567.89"
+  fs-numbercount-locale="auto"
+>1234567.89</div>
+```
+
+</CodeGroup>
+
+<Tip>
+Use `fs-numbercount-locale="auto"` to automatically format numbers based on the visitor's browser language settings.
+</Tip>
+
+## Intersection Threshold
+
+Control when the animation triggers based on element visibility:
+
+```html
+<!-- Trigger when 50% of element is visible -->
+<div 
+  fs-numbercount="number"
+  fs-numbercount-threshold="50"
+>1000</div>
+
+<!-- Trigger immediately when any part enters viewport -->
+<div 
+  fs-numbercount="number"
+  fs-numbercount-threshold="0"
+>500</div>
+
+<!-- Trigger only when fully visible -->
+<div 
+  fs-numbercount="number"
+  fs-numbercount-threshold="100"
+>750</div>
+```
+
+## Examples
+
+### Statistics Section
+
+```html
+<div class="stats-grid">
+  <div class="stat-card">
+    <div 
+      class="stat-number"
+      fs-numbercount="number"
+      fs-numbercount-duration="1500"
+    >10000</div>
+    <div class="stat-label">Happy Customers</div>
+  </div>
+  
+  <div class="stat-card">
+    <div 
+      class="stat-number"
+      fs-numbercount="number"
+      fs-numbercount-duration="1200"
+    >500</div>
+    <div class="stat-label">Projects Completed</div>
+  </div>
+  
+  <div class="stat-card">
+    <div 
+      class="stat-number"
+      fs-numbercount="number"
+      fs-numbercount-start="95"
+      fs-numbercount-end="99.9"
+      fs-numbercount-duration="2000"
+    >99.9</div>
+    <div class="stat-label">% Satisfaction Rate</div>
+  </div>
+</div>
+```
+
+### Revenue Counter
+
+```html
+<div class="revenue-display">
+  <span class="currency">$</span>
+  <span 
+    fs-numbercount="number"
+    fs-numbercount-start="0"
+    fs-numbercount-end="1250000"
+    fs-numbercount-duration="3000"
+    fs-numbercount-locale="en-US"
+    class="revenue-amount"
+  >1,250,000</span>
+  <span class="suffix">+ Revenue</span>
+</div>
+```
+
+### Countdown Style
+
+```html
+<!-- Count down from 100 to 0 -->
+<div 
+  fs-numbercount="number"
+  fs-numbercount-start="100"
+  fs-numbercount-end="0"
+  fs-numbercount-duration="2000"
+  class="countdown"
+>0</div>
+```
+
+### Multiple Counters with Delays
+
+Stagger animations using CSS animation delays or position them at different viewport intersections:
+
+```html
+<div class="counters-wrapper">
+  <!-- First counter triggers first -->
+  <div 
+    fs-numbercount="number"
+    fs-numbercount-threshold="30"
+  >1000</div>
+  
+  <!-- Second counter triggers later -->
+  <div 
+    fs-numbercount="number"
+    fs-numbercount-threshold="40"
+  >2000</div>
+  
+  <!-- Third counter triggers last -->
+  <div 
+    fs-numbercount="number"
+    fs-numbercount-threshold="50"
+  >3000</div>
+</div>
+```
+
+### Decimal Numbers
+
+```html
+<!-- Animate decimal values -->
+<div class="rating">
+  <span 
+    fs-numbercount="number"
+    fs-numbercount-start="0"
+    fs-numbercount-end="4.8"
+    fs-numbercount-duration="1500"
+  >4.8</span>
+  <span class="rating-text">/ 5.0 Stars</span>
+</div>
+
+<!-- Percentage with decimals -->
+<div 
+  fs-numbercount="number"
+  fs-numbercount-start="0"
+  fs-numbercount-end="99.99"
+>99.99%</div>
+```
+
+### Large Numbers with Suffixes
+
+```html
+<div class="metric">
+  <span 
+    fs-numbercount="number"
+    fs-numbercount-end="2.5"
+    fs-numbercount-duration="2000"
+  >2.5</span>
+  <span class="suffix">M+</span>
+  <div class="label">Users Worldwide</div>
+</div>
+```
+
+## Styling Counter Elements
+
+Add visual polish to your counters:
+
+```css
+/* Counter container */
+.stat-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #007bff;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease;
+}
+
+/* Use tabular numbers for consistent width */
+[fs-numbercount] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Add animation while counting */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+[fs-numbercount] {
+  animation: pulse 1s ease-in-out;
+}
+
+/* Style for completed animation */
+[fs-numbercount].counting-complete {
+  animation: none;
+  color: #28a745;
+}
+```
+
+## Accessibility Features
+
+<CardGroup cols={2}>
+  <Card title="ARIA Labels" icon="universal-access">
+    Automatically adds ARIA attributes to ensure screen readers announce the final value correctly.
+  </Card>
+  
+  <Card title="Reduced Motion" icon="eye-slash">
+    Respects user's motion preferences and can skip animation if needed.
+  </Card>
+  
+  <Card title="Semantic Content" icon="file-code">
+    The final number value is properly represented in the DOM for assistive technologies.
+  </Card>
+  
+  <Card title="Intersection Observer" icon="eye">
+    Uses modern Intersection Observer API for performant scroll detection.
+  </Card>
+</CardGroup>
+
+## JavaScript API
+
+Access the Number Count API programmatically:
+
+```javascript
+window.FinsweetAttributes ||= [];
+window.FinsweetAttributes.push([
+  'numbercount',
+  (numberElements) => {
+    // numberElements contains all initialized number count elements
+    console.log('Number count elements:', numberElements);
+    
+    // Custom logic here
+  },
+]);
+```
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Use Tabular Numbers" icon="font">
+    Apply `font-variant-numeric: tabular-nums` to prevent layout shifts during animation:
+    
+    ```css
+    [fs-numbercount] {
+      font-variant-numeric: tabular-nums;
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="Match Start Value to End Format" icon="equals">
+    If your end value has commas or decimals in the HTML, the library extracts just the numeric value. Use attributes for precise control:
+    
+    ```html
+    <!-- Good: Clear numeric value -->
+    <div fs-numbercount="number" fs-numbercount-end="1000">1,000</div>
+    
+    <!-- Better: Explicit attributes -->
+    <div fs-numbercount="number" fs-numbercount-end="1000">0</div>
+    ```
+  </Accordion>
+
+  <Accordion title="Adjust Threshold for Timing" icon="gauge">
+    Lower thresholds trigger earlier, higher thresholds wait for more visibility:
+    
+    ```html
+    <!-- Trigger early for better user experience -->
+    <div fs-numbercount="number" fs-numbercount-threshold="10">500</div>
+    ```
+  </Accordion>
+
+  <Accordion title="Consider Animation Duration" icon="clock">
+    Match duration to the magnitude of the number:
+    
+    ```html
+    <!-- Quick for small numbers -->
+    <div fs-numbercount="number" fs-numbercount-duration="800">100</div>
+    
+    <!-- Slower for large numbers -->
+    <div fs-numbercount="number" fs-numbercount-duration="3000">1000000</div>
+    ```
+  </Accordion>
+</AccordionGroup>
+
+<Warning>
+The animation triggers only once when the element enters the viewport. If users scroll past and return, the final value will be displayed without re-animating.
+</Warning>
+
+## Common Use Cases
+
+- Statistics and metrics on landing pages
+- Revenue or growth numbers in dashboards
+- Countdown timers for events
+- Achievement counters in gamification
+- Product or customer count displays
+- Performance metrics and KPIs
+- Rating displays with decimal precision

@@ -1,122 +1,121 @@
 {
   "$schema": "https://mintlify.com/docs.json",
+  "name": "Attributes by Finsweet",
   "theme": "mint",
-  "name": "Mint Starter Kit",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#0F6FFF",
+    "light": "#0F6FFF",
+    "dark": "#0D5CD8"
   },
-  "favicon": "/favicon.svg",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/finsweet/attributes"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/finsweet/attributes"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Documentation",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "installation",
+              "quickstart"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Core Concepts",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "concepts/how-it-works",
+              "concepts/attribute-system",
+              "concepts/webflow-integration"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "CMS & Lists",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "attributes/list",
+              "attributes/accordion",
+              "attributes/toc"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Forms & Inputs",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "attributes/combobox",
+              "attributes/formsubmit",
+              "attributes/inputactive",
+              "attributes/inputcounter",
+              "attributes/mirrorinput",
+              "attributes/selectcustom",
+              "attributes/rangeslider"
+            ]
+          },
+          {
+            "group": "Media & Content",
+            "pages": [
+              "attributes/autovideo",
+              "attributes/videohls",
+              "attributes/smartlightbox",
+              "attributes/codehighlight"
+            ]
+          },
+          {
+            "group": "UI Components",
+            "pages": [
+              "attributes/modal",
+              "attributes/sliderdots",
+              "attributes/starrating",
+              "attributes/numbercount"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "attributes/copyclip",
+              "attributes/displayvalues",
+              "attributes/favcustom",
+              "attributes/inject",
+              "attributes/mirrorclick",
+              "attributes/queryparam",
+              "attributes/readtime",
+              "attributes/removequery",
+              "attributes/scrolldisable",
+              "attributes/socialshare"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/custom-attributes",
+              "advanced/api-reference",
+              "advanced/troubleshooting"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Contributing",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Development",
             "pages": [
-              "api-reference/introduction"
-            ]
-          },
-          {
-            "group": "Endpoint examples",
-            "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "contributing/getting-started",
+              "contributing/architecture",
+              "contributing/testing",
+              "contributing/pull-requests"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

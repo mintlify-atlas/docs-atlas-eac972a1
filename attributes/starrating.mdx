@@ -1,0 +1,440 @@
+---
+title: 'Star Rating'
+description: 'Star rating radio button component inside any Webflow form'
+icon: 'star'
+---
+
+The `fs-starrating` attribute creates an interactive star rating component that works seamlessly with Webflow forms as radio button groups.
+
+## Overview
+
+Star Rating transforms standard radio inputs into an intuitive star rating interface:
+
+- Visual star rating interface for forms
+- Accessible with proper ARIA attributes
+- Works with native Webflow form submissions
+- Customizable active state styling
+- Hover and selection effects
+
+## Basic Usage
+
+### Simple Star Rating
+
+Create a 5-star rating system:
+
+<CodeGroup>
+
+```html Basic Rating
+<!-- Star Rating Group -->
+<div fs-starrating="group" class="rating-group">
+  <!-- Each star is a radio button -->
+  <label class="star-label">
+    <input type="radio" name="rating" value="1" fs-starrating="star">
+    <span class="star-icon">★</span>
+  </label>
+  
+  <label class="star-label">
+    <input type="radio" name="rating" value="2" fs-starrating="star">
+    <span class="star-icon">★</span>
+  </label>
+  
+  <label class="star-label">
+    <input type="radio" name="rating" value="3" fs-starrating="star">
+    <span class="star-icon">★</span>
+  </label>
+  
+  <label class="star-label">
+    <input type="radio" name="rating" value="4" fs-starrating="star">
+    <span class="star-icon">★</span>
+  </label>
+  
+  <label class="star-label">
+    <input type="radio" name="rating" value="5" fs-starrating="star">
+    <span class="star-icon">★</span>
+  </label>
+</div>
+```
+
+```html In Webflow Form
+<form class="form">
+  <div class="form-block">
+    <label>Rate your experience:</label>
+    
+    <!-- Star Rating inside form -->
+    <div fs-starrating="group">
+      <label>
+        <input type="radio" name="experience" value="1" fs-starrating="star">
+        <span>★</span>
+      </label>
+      <label>
+        <input type="radio" name="experience" value="2" fs-starrating="star">
+        <span>★</span>
+      </label>
+      <label>
+        <input type="radio" name="experience" value="3" fs-starrating="star">
+        <span>★</span>
+      </label>
+      <label>
+        <input type="radio" name="experience" value="4" fs-starrating="star">
+        <span>★</span>
+      </label>
+      <label>
+        <input type="radio" name="experience" value="5" fs-starrating="star">
+        <span>★</span>
+      </label>
+    </div>
+  </div>
+  
+  <button type="submit">Submit</button>
+</form>
+```
+
+```html Custom Active Class
+<!-- Use a custom CSS class for active stars -->
+<div 
+  fs-starrating="group"
+  fs-starrating-activeclass="star-filled"
+>
+  <label>
+    <input type="radio" name="rating" value="1" fs-starrating="star">
+    <span class="star">★</span>
+  </label>
+  <label>
+    <input type="radio" name="rating" value="2" fs-starrating="star">
+    <span class="star">★</span>
+  </label>
+  <label>
+    <input type="radio" name="rating" value="3" fs-starrating="star">
+    <span class="star">★</span>
+  </label>
+  <label>
+    <input type="radio" name="rating" value="4" fs-starrating="star">
+    <span class="star">★</span>
+  </label>
+  <label>
+    <input type="radio" name="rating" value="5" fs-starrating="star">
+    <span class="star">★</span>
+  </label>
+</div>
+```
+
+</CodeGroup>
+
+<Note>
+The radio inputs should have the same `name` attribute to ensure only one rating can be selected at a time.
+</Note>
+
+## Attribute Reference
+
+### Element Attributes
+
+| Attribute | Value | Description |
+|-----------|-------|-------------|
+| `fs-starrating` | `group` | Defines the star rating group wrapper |
+| `fs-starrating` | `star` | Defines individual star radio inputs |
+
+### Settings Attributes
+
+| Attribute | Values | Default | Description |
+|-----------|--------|---------|-------------|
+| `fs-starrating-activeclass` | CSS class name | `is-starrating-active` | CSS class applied to active/selected stars |
+
+## Styling Star Ratings
+
+Create visual feedback for star states:
+
+```css
+/* Hide the radio inputs */
+.star-label input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Default star appearance */
+.star-icon {
+  font-size: 2rem;
+  color: #ddd;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.star-label:hover .star-icon {
+  color: #ffd700;
+  transform: scale(1.1);
+}
+
+/* Active/Selected stars */
+.is-starrating-active .star-icon {
+  color: #ffd700;
+}
+
+/* Custom active class */
+.star-filled .star-icon {
+  color: #ff6b00;
+  text-shadow: 0 0 10px rgba(255, 107, 0, 0.5);
+}
+```
+
+## Examples
+
+### Product Review Rating
+
+```html
+<form class="review-form">
+  <div class="form-field">
+    <label class="field-label">Product Quality</label>
+    <div fs-starrating="group" class="star-rating">
+      <label>
+        <input type="radio" name="quality" value="1" fs-starrating="star">
+        <span class="star">★</span>
+      </label>
+      <label>
+        <input type="radio" name="quality" value="2" fs-starrating="star">
+        <span class="star">★</span>
+      </label>
+      <label>
+        <input type="radio" name="quality" value="3" fs-starrating="star">
+        <span class="star">★</span>
+      </label>
+      <label>
+        <input type="radio" name="quality" value="4" fs-starrating="star">
+        <span class="star">★</span>
+      </label>
+      <label>
+        <input type="radio" name="quality" value="5" fs-starrating="star">
+        <span class="star">★</span>
+      </label>
+    </div>
+  </div>
+  
+  <div class="form-field">
+    <label class="field-label">Value for Money</label>
+    <div fs-starrating="group" class="star-rating">
+      <label>
+        <input type="radio" name="value" value="1" fs-starrating="star">
+        <span class="star">★</span>
+      </label>
+      <label>
+        <input type="radio" name="value" value="2" fs-starrating="star">
+        <span class="star">★</span>
+      </label>
+      <label>
+        <input type="radio" name="value" value="3" fs-starrating="star">
+        <span class="star">★</span>
+      </label>
+      <label>
+        <input type="radio" name="value" value="4" fs-starrating="star">
+        <span class="star">★</span>
+      </label>
+      <label>
+        <input type="radio" name="value" value="5" fs-starrating="star">
+        <span class="star">★</span>
+      </label>
+    </div>
+  </div>
+  
+  <textarea name="comments" placeholder="Additional comments..."></textarea>
+  <button type="submit">Submit Review</button>
+</form>
+```
+
+### Custom Star Icons
+
+Use custom icons or images instead of the star character:
+
+```html
+<div fs-starrating="group">
+  <label>
+    <input type="radio" name="rating" value="1" fs-starrating="star">
+    <img src="star-empty.svg" class="star-image">
+  </label>
+  <label>
+    <input type="radio" name="rating" value="2" fs-starrating="star">
+    <img src="star-empty.svg" class="star-image">
+  </label>
+  <label>
+    <input type="radio" name="rating" value="3" fs-starrating="star">
+    <img src="star-empty.svg" class="star-image">
+  </label>
+  <label>
+    <input type="radio" name="rating" value="4" fs-starrating="star">
+    <img src="star-empty.svg" class="star-image">
+  </label>
+  <label>
+    <input type="radio" name="rating" value="5" fs-starrating="star">
+    <img src="star-empty.svg" class="star-image">
+  </label>
+</div>
+
+<style>
+.is-starrating-active .star-image {
+  content: url('star-filled.svg');
+}
+</style>
+```
+
+### Half-Star Ratings
+
+Create a 10-point scale with half stars:
+
+```html
+<div fs-starrating="group" class="half-star-rating">
+  <!-- 0.5 star -->
+  <label>
+    <input type="radio" name="rating" value="0.5" fs-starrating="star">
+    <span class="star-half">★</span>
+  </label>
+  <!-- 1 star -->
+  <label>
+    <input type="radio" name="rating" value="1" fs-starrating="star">
+    <span class="star-full">★</span>
+  </label>
+  <!-- 1.5 stars -->
+  <label>
+    <input type="radio" name="rating" value="1.5" fs-starrating="star">
+    <span class="star-half">★</span>
+  </label>
+  <!-- 2 stars -->
+  <label>
+    <input type="radio" name="rating" value="2" fs-starrating="star">
+    <span class="star-full">★</span>
+  </label>
+  <!-- Continue pattern... -->
+</div>
+```
+
+### With Labels
+
+```html
+<div fs-starrating="group" class="rating-with-labels">
+  <div class="rating-stars">
+    <label>
+      <input type="radio" name="satisfaction" value="1" fs-starrating="star">
+      <span>★</span>
+    </label>
+    <label>
+      <input type="radio" name="satisfaction" value="2" fs-starrating="star">
+      <span>★</span>
+    </label>
+    <label>
+      <input type="radio" name="satisfaction" value="3" fs-starrating="star">
+      <span>★</span>
+    </label>
+    <label>
+      <input type="radio" name="satisfaction" value="4" fs-starrating="star">
+      <span>★</span>
+    </label>
+    <label>
+      <input type="radio" name="satisfaction" value="5" fs-starrating="star">
+      <span>★</span>
+    </label>
+  </div>
+  <div class="rating-labels">
+    <span class="label-min">Poor</span>
+    <span class="label-max">Excellent</span>
+  </div>
+</div>
+```
+
+## Accessibility Features
+
+<CardGroup cols={2}>
+  <Card title="Radio Group" icon="circle-dot">
+    Implements proper ARIA `radiogroup` role for assistive technologies.
+  </Card>
+  
+  <Card title="Keyboard Navigation" icon="keyboard">
+    Supports arrow key navigation between stars and space/enter to select.
+  </Card>
+  
+  <Card title="Screen Readers" icon="audio-description">
+    Radio inputs are properly labeled and announced to screen readers.
+  </Card>
+  
+  <Card title="Form Integration" icon="square-check">
+    Works with native form submission and validation.
+  </Card>
+</CardGroup>
+
+<Tip>
+Always use semantic HTML with proper `label` elements to ensure the star rating is accessible to all users.
+</Tip>
+
+## JavaScript API
+
+Access the Star Rating API programmatically:
+
+```javascript
+window.FinsweetAttributes ||= [];
+window.FinsweetAttributes.push([
+  'starrating',
+  () => {
+    // Star rating groups are initialized
+    console.log('Star rating initialized');
+    
+    // Custom logic here
+  },
+]);
+```
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Use Proper Name Attributes" icon="tag">
+    Ensure all radio inputs in a group share the same `name` attribute. Different rating groups should have different names.
+    
+    ```html
+    <!-- Good -->
+    <input type="radio" name="quality" value="1">
+    <input type="radio" name="quality" value="2">
+    
+    <!-- Bad -->
+    <input type="radio" name="star1" value="1">
+    <input type="radio" name="star2" value="2">
+    ```
+  </Accordion>
+
+  <Accordion title="Hide Radio Inputs" icon="eye-slash">
+    Visually hide the radio inputs but keep them accessible:
+    
+    ```css
+    input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    ```
+    
+    Never use `display: none` as it removes the input from the accessibility tree.
+  </Accordion>
+
+  <Accordion title="Provide Visual Feedback" icon="hand-pointer">
+    Always style hover states and active states clearly:
+    
+    ```css
+    /* Hover effect */
+    .star-label:hover .star {
+      color: gold;
+    }
+    
+    /* Selected stars */
+    .is-starrating-active .star {
+      color: gold;
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="Consider Required Fields" icon="asterisk">
+    If the rating is required, add the `required` attribute to one of the radio inputs:
+    
+    ```html
+    <input type="radio" name="rating" value="1" required fs-starrating="star">
+    ```
+  </Accordion>
+</AccordionGroup>
+
+<Warning>
+Make sure the `name` attribute is the same for all stars in a rating group. Different groups should have different names.
+</Warning>

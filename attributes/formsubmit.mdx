@@ -1,0 +1,251 @@
+---
+title: 'fs-formsubmit'
+description: 'Smart actions after Webflow form submission'
+icon: 'paper-plane'
+---
+
+## Overview
+
+The `fs-formsubmit` attribute enables powerful post-submission actions for Webflow forms, including automatic resets, redirects, page reloads, and interaction triggers.
+
+## Attribute Syntax
+
+The attribute uses the following syntax:
+
+```html
+fs-formsubmit-element="[element-type]"
+fs-formsubmit-[setting]="[value]"
+```
+
+## Elements
+
+### form
+
+Defines the form element that should have post-submission actions.
+
+```html
+<div fs-formsubmit-element="form">
+  <form><!-- Form fields --></form>
+</div>
+```
+
+### reset
+
+Defines an element that, when clicked, should reset the form.
+
+```html
+<button fs-formsubmit-element="reset">Reset Form</button>
+```
+
+### ix-trigger
+
+Defines an element that should be clicked after form submission, triggering a Mouse Click interaction.
+
+```html
+<div fs-formsubmit-element="ix-trigger"></div>
+```
+
+## Settings
+
+### reset
+
+Defines if the form should reset all inputs after submission.
+
+- Set to `"true"` to reset automatically
+- Set to a number (in milliseconds) to delay before resetting
+
+```html
+<div 
+  fs-formsubmit-element="form"
+  fs-formsubmit-reset="true"
+>
+```
+
+```html
+<!-- Reset after 2 seconds -->
+<div 
+  fs-formsubmit-element="form"
+  fs-formsubmit-reset="2000"
+>
+```
+
+### preventreset
+
+Defines an element (or wrapper of multiple elements) that should preserve its value when resetting the form.
+
+```html
+<input 
+  type="text" 
+  name="keep-this"
+  fs-formsubmit-preventreset="true"
+>
+```
+
+### reload
+
+Defines if the form should reload the page after submission.
+
+- Set to `"true"` to reload automatically
+- Set to a number (in milliseconds) to delay before reloading
+
+```html
+<div 
+  fs-formsubmit-element="form"
+  fs-formsubmit-reload="true"
+>
+```
+
+### redirect
+
+Defines if the form should redirect after submission.
+
+- Set to `"true"` to redirect automatically
+- Set to a number (in milliseconds) to delay before redirecting
+- Use with `redirecturl` to specify the destination
+
+```html
+<div 
+  fs-formsubmit-element="form"
+  fs-formsubmit-redirect="true"
+  fs-formsubmit-redirecturl="/thank-you"
+>
+```
+
+### redirecturl
+
+Defines the URL to redirect the user after form submission.
+
+```html
+fs-formsubmit-redirecturl="/thank-you"
+```
+
+### redirectnewtab
+
+Defines if the redirect should open in a new tab.
+
+```html
+<div 
+  fs-formsubmit-element="form"
+  fs-formsubmit-redirect="true"
+  fs-formsubmit-redirecturl="https://example.com"
+  fs-formsubmit-redirectnewtab="true"
+>
+```
+
+### disable
+
+Defines if the form should be disabled, preventing all submissions.
+
+```html
+<div 
+  fs-formsubmit-element="form"
+  fs-formsubmit-disable="true"
+>
+```
+
+### enhance
+
+Sends the form data as a custom JavaScript Fetch request instead of reloading the page.
+
+```html
+<div 
+  fs-formsubmit-element="form"
+  fs-formsubmit-enhance="true"
+>
+```
+
+## Usage Examples
+
+<CodeGroup>
+
+```html Basic Form Reset
+<div 
+  fs-formsubmit-element="form"
+  fs-formsubmit-reset="true"
+>
+  <form>
+    <input type="text" name="name" placeholder="Your name">
+    <input type="email" name="email" placeholder="Your email">
+    <button type="submit">Submit</button>
+  </form>
+</div>
+```
+
+```html Redirect After Submission
+<div 
+  fs-formsubmit-element="form"
+  fs-formsubmit-redirect="2000"
+  fs-formsubmit-redirecturl="/thank-you"
+>
+  <form>
+    <input type="text" name="name">
+    <button type="submit">Submit</button>
+  </form>
+</div>
+```
+
+```html Enhanced Form with Interaction
+<div 
+  fs-formsubmit-element="form"
+  fs-formsubmit-enhance="true"
+  fs-formsubmit-reset="true"
+>
+  <form>
+    <input type="email" name="email" placeholder="Email">
+    <button type="submit">Subscribe</button>
+  </form>
+  
+  <!-- This element will be clicked after submission -->
+  <div fs-formsubmit-element="ix-trigger"></div>
+</div>
+```
+
+```html Preserve Specific Fields
+<div 
+  fs-formsubmit-element="form"
+  fs-formsubmit-reset="true"
+>
+  <form>
+    <!-- This field will be reset -->
+    <input type="text" name="message">
+    
+    <!-- This field will keep its value -->
+    <input 
+      type="text" 
+      name="user-id"
+      fs-formsubmit-preventreset="true"
+    >
+    
+    <button type="submit">Submit</button>
+  </form>
+</div>
+```
+
+```html Manual Reset Button
+<div fs-formsubmit-element="form">
+  <form>
+    <input type="text" name="search">
+    <button type="submit">Search</button>
+  </form>
+  
+  <button fs-formsubmit-element="reset">Clear Form</button>
+</div>
+```
+
+</CodeGroup>
+
+## How It Works
+
+1. **Listens** for form submission events
+2. **Executes actions** based on configured settings (reset, redirect, reload)
+3. **Triggers interactions** by clicking ix-trigger elements
+4. **Preserves values** on elements with `preventreset`
+5. **Handles timing** with configurable delays for each action
+
+<Note>
+The `enhance` setting uses the Fetch API to submit forms without page reload, enabling smoother user experiences.
+</Note>
+
+<Warning>
+When using `redirect`, ensure the `redirecturl` is properly set. The attribute will also check for Webflow's native `redirect` attribute on the form element as a fallback.
+</Warning>

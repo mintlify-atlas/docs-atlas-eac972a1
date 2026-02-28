@@ -1,0 +1,323 @@
+---
+title: 'Scroll Disable'
+description: 'Disables scrolling on certain events'
+---
+
+## Overview
+
+The Scroll Disable attribute allows you to disable (and re-enable) page scrolling based on various triggers. This is particularly useful for modals, mobile menus, and other overlay interfaces where you want to prevent background scrolling.
+
+## Attribute Syntax
+
+### Elements
+
+<ParamField path="fs-scrolldisable-element" type="string" required>
+  Defines how the element controls scrolling:
+  
+  - `when-visible` - Disables scrolling when the element is visible, enables when hidden
+  - `enable` - Enables scrolling when clicked
+  - `disable` - Disables scrolling when clicked
+  - `toggle` - Toggles scrolling on/off when clicked
+  - `smart-nav` - For Webflow Navbar components; disables scrolling when nav menu is open
+  - `preserve` - Applied to elements that should remain scrollable when page scrolling is disabled
+</ParamField>
+
+### Settings
+
+<ParamField path="fs-scrolldisable-media" type="string">
+  Defines a media query that restricts when an element acts as a trigger. Useful for only disabling scroll on mobile devices.
+</ParamField>
+
+<ParamField path="fs-scrolldisable-gap" type="boolean" default="true">
+  Defines whether to reserve space for the scrollbar when disabling scroll. Set on the `<script>` tag. Prevents layout shift when scrollbar disappears.
+</ParamField>
+
+<ParamField path="fs-scrolldisable-overflow" type="string">
+  Defines the overflow type used to disable scrolling:
+  - `hidden` - Default; hides scrollbar
+  - `clip` - Clips content without scrollbar
+</ParamField>
+
+## Usage Examples
+
+<CodeGroup>
+
+```html Modal with Scroll Disable
+<!-- Disable scroll when modal is visible -->
+<div 
+  class="modal" 
+  fs-scrolldisable-element="when-visible"
+  style="display: none;">
+  <div class="modal-content">
+    <h2>Modal Title</h2>
+    <p>Modal content...</p>
+    <button class="close">Close</button>
+  </div>
+</div>
+```
+
+```html Manual Toggle Buttons
+<!-- Manual control of scrolling -->
+<button fs-scrolldisable-element="disable">
+  Disable Scroll
+</button>
+
+<button fs-scrolldisable-element="enable">
+  Enable Scroll
+</button>
+
+<button fs-scrolldisable-element="toggle">
+  Toggle Scroll
+</button>
+```
+
+```html Mobile Menu
+<!-- Only disable scroll on mobile -->
+<div 
+  class="mobile-menu" 
+  fs-scrolldisable-element="when-visible"
+  fs-scrolldisable-media="(max-width: 767px)">
+  <!-- Menu content -->
+</div>
+```
+
+```html Webflow Navbar
+<!-- Automatic handling for Webflow navbar -->
+<nav 
+  class="navbar" 
+  fs-scrolldisable-element="smart-nav"
+  fs-scrolldisable-media="(max-width: 991px)">
+  <!-- Webflow navbar structure -->
+</nav>
+```
+
+```html Scrollable Content in Modal
+<!-- Preserve scrolling in specific element -->
+<div 
+  class="modal" 
+  fs-scrolldisable-element="when-visible">
+  <div 
+    class="modal-body" 
+    fs-scrolldisable-element="preserve">
+    <!-- This remains scrollable -->
+    <p>Long content that needs scrolling...</p>
+  </div>
+</div>
+```
+
+```html Custom Scrollbar Gap Setting
+<!-- Configure scrollbar gap on script tag -->
+<script 
+  src="https://cdn.jsdelivr.net/npm/@finsweet/attributes-scrolldisable@latest"
+  fs-scrolldisable-gap="false">
+</script>
+```
+
+```html Different Media Queries
+<!-- Different behavior per breakpoint -->
+<div 
+  class="sidebar" 
+  fs-scrolldisable-element="when-visible"
+  fs-scrolldisable-media="(max-width: 991px)">
+  <!-- Only disables scroll on tablet and below -->
+</div>
+```
+
+</CodeGroup>
+
+## Common Use Cases
+
+### Modal Dialogs
+
+Prevent background scrolling when modals are open:
+
+```html
+<div class="modal-overlay" fs-scrolldisable-element="when-visible">
+  <div class="modal-content" fs-scrolldisable-element="preserve">
+    <!-- Modal content here -->
+  </div>
+</div>
+```
+
+### Mobile Navigation
+
+Disable scrolling when mobile menu is open, only on mobile devices:
+
+```html
+<nav 
+  class="mobile-nav" 
+  fs-scrolldisable-element="when-visible"
+  fs-scrolldisable-media="(max-width: 767px)">
+  <!-- Navigation items -->
+</nav>
+```
+
+### Side Drawers
+
+Prevent background scroll when side panels are visible:
+
+```html
+<div class="drawer" fs-scrolldisable-element="when-visible">
+  <div class="drawer-content" fs-scrolldisable-element="preserve">
+    <!-- Drawer content -->
+  </div>
+</div>
+```
+
+### Fullscreen Search
+
+Disable scroll when fullscreen search overlay is active:
+
+```html
+<div class="search-overlay" fs-scrolldisable-element="when-visible">
+  <input type="search" placeholder="Search...">
+  <!-- Search results -->
+</div>
+```
+
+### Cookie Banners
+
+Force users to interact with cookie consent (use carefully for UX):
+
+```html
+<div class="cookie-banner" fs-scrolldisable-element="when-visible">
+  <p>We use cookies...</p>
+  <button fs-scrolldisable-element="enable">Accept</button>
+</div>
+```
+
+## Element Types Explained
+
+### when-visible
+
+Automatically manages scroll state based on element visibility:
+- Element visible → Scroll disabled
+- Element hidden → Scroll enabled
+
+Best for: Modals, overlays, popups
+
+### enable / disable
+
+Manual control via click events:
+- Click → Changes scroll state once
+
+Best for: Custom toggle buttons, form interactions
+
+### toggle
+
+Toggles scroll state on each click:
+- First click → Disable scroll
+- Second click → Enable scroll
+- Third click → Disable scroll
+- ...
+
+Best for: Toggle buttons, hamburger menus
+
+### smart-nav
+
+Automatic handling for Webflow Navbar components:
+- Detects when nav menu opens/closes
+- Disables scroll when open
+- Re-enables when closed
+
+Best for: Webflow's native navbar component
+
+### preserve
+
+Allows specific elements to remain scrollable when page scroll is disabled:
+- Parent scroll: Disabled
+- This element: Still scrollable
+
+Best for: Modal content areas, scrollable lists in overlays
+
+## Media Query Usage
+
+Common media query values:
+
+```html
+<!-- Mobile only -->
+fs-scrolldisable-media="(max-width: 479px)"
+
+<!-- Mobile and tablet -->
+fs-scrolldisable-media="(max-width: 767px)"
+
+<!-- Tablet and below -->
+fs-scrolldisable-media="(max-width: 991px)"
+
+<!-- Desktop only -->
+fs-scrolldisable-media="(min-width: 992px)"
+
+<!-- Portrait orientation -->
+fs-scrolldisable-media="(orientation: portrait)"
+```
+
+## Webflow Navbar Integration
+
+For Webflow's navbar component, use the `smart-nav` element:
+
+```html
+<div class="navbar" data-animation="default" data-collapse="medium">
+  <!-- Add smart-nav to the navbar wrapper -->
+  <nav 
+    class="nav-menu" 
+    fs-scrolldisable-element="smart-nav"
+    fs-scrolldisable-media="(max-width: 991px)">
+    <!-- Navbar structure -->
+  </nav>
+</div>
+```
+
+The attribute automatically detects:
+- Navbar open/close state
+- Which breakpoint is active
+- Whether to disable scroll
+
+## Scrollbar Gap
+
+By default, the attribute reserves space for the scrollbar to prevent layout shift:
+
+**With gap (default):**
+- Content doesn't shift when scrollbar disappears
+- Better user experience
+- Recommended for most use cases
+
+**Without gap:**
+```html
+<script 
+  src="..."
+  fs-scrolldisable-gap="false">
+</script>
+```
+- Content may shift when scrollbar disappears
+- Useful if you're handling layout yourself
+
+## Technical Details
+
+### How It Disables Scroll
+
+The attribute uses the [tua-body-scroll-lock](https://github.com/tuateam/tua-body-scroll-lock) library, which:
+
+1. Prevents touch-based scrolling on mobile
+2. Prevents mouse wheel scrolling on desktop
+3. Prevents keyboard scrolling (space, arrow keys)
+4. Maintains scroll position
+5. Allows nested scrollable elements
+
+### Preserved Elements
+
+Elements with `fs-scrolldisable-element="preserve"` can still be scrolled using:
+- Touch gestures
+- Mouse wheel
+- Scrollbar dragging
+
+<Note>
+  The attribute uses `overflow: hidden` (or `clip`) on the `<body>` element to disable scrolling. This is the most reliable cross-browser method.
+</Note>
+
+<Tip>
+  Always pair scroll disable with a clear way to re-enable scrolling (like a close button) to avoid trapping users.
+</Tip>
+
+<Warning>
+  Disabling scroll can impact accessibility. Ensure users can still navigate your content via keyboard and that focus management is properly handled.
+</Warning>

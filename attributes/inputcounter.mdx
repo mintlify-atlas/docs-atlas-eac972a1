@@ -1,0 +1,267 @@
+---
+title: 'fs-inputcounter'
+description: 'Increment and decrement (+ and -) counter in a Webflow Form'
+icon: 'plus-minus'
+---
+
+## Overview
+
+The `fs-inputcounter` attribute creates a number input with custom increment and decrement buttons, allowing users to adjust numeric values with button clicks instead of typing.
+
+## Attribute Syntax
+
+The attribute uses the following syntax:
+
+```html
+fs-inputcounter-element="[element-type]"
+fs-inputcounter-[setting]="[value]"
+```
+
+## Elements
+
+### input
+
+Defines the input element that will display the numeric value.
+
+```html
+<input 
+  type="number" 
+  fs-inputcounter-element="input"
+>
+```
+
+### increment
+
+Defines a button that increases the input value.
+
+```html
+<button fs-inputcounter-element="increment">+</button>
+```
+
+### decrement
+
+Defines a button that decreases the input value.
+
+```html
+<button fs-inputcounter-element="decrement">-</button>
+```
+
+### clear
+
+Defines a button that resets the input to its initial value.
+
+```html
+<button fs-inputcounter-element="clear">Reset</button>
+```
+
+### style
+
+Defines the stylesheet element that contains CSS to hide the native number input arrows (spinners).
+
+```html
+<style fs-inputcounter-element="style"></style>
+```
+
+## Settings
+
+### initial
+
+Defines the initial value for the numeric input.
+
+```html
+<input 
+  type="number"
+  fs-inputcounter-element="input"
+  fs-inputcounter-initial="0"
+>
+```
+
+### showarrows
+
+Defines if the native number input arrows (spinners) should be displayed. By default, arrows are hidden.
+
+```html
+<input 
+  type="number"
+  fs-inputcounter-element="input"
+  fs-inputcounter-showarrows="true"
+>
+```
+
+## Usage Examples
+
+<CodeGroup>
+
+```html Basic Counter
+<div class="counter-component">
+  <button fs-inputcounter-element="decrement">-</button>
+  
+  <input 
+    type="number"
+    fs-inputcounter-element="input"
+    fs-inputcounter-initial="1"
+    min="0"
+    max="10"
+  >
+  
+  <button fs-inputcounter-element="increment">+</button>
+</div>
+```
+
+```html Counter with Reset
+<div class="quantity-selector">
+  <button fs-inputcounter-element="decrement">−</button>
+  
+  <input 
+    type="number"
+    fs-inputcounter-element="input"
+    fs-inputcounter-initial="1"
+    min="1"
+    max="99"
+  >
+  
+  <button fs-inputcounter-element="increment">+</button>
+  
+  <button fs-inputcounter-element="clear">Reset</button>
+</div>
+```
+
+```html Multiple Counters
+<!-- Counter 1 -->
+<div fs-inputcounter="1">
+  <button fs-inputcounter-element="decrement">-</button>
+  <input 
+    type="number"
+    fs-inputcounter-element="input"
+    fs-inputcounter-initial="0"
+  >
+  <button fs-inputcounter-element="increment">+</button>
+</div>
+
+<!-- Counter 2 -->
+<div fs-inputcounter="2">
+  <button fs-inputcounter-element="decrement">-</button>
+  <input 
+    type="number"
+    fs-inputcounter-element="input"
+    fs-inputcounter-initial="5"
+  >
+  <button fs-inputcounter-element="increment">+</button>
+</div>
+```
+
+```html Product Quantity Selector
+<form>
+  <div class="product-quantity">
+    <label>Quantity:</label>
+    
+    <div class="counter-controls">
+      <button 
+        type="button"
+        fs-inputcounter-element="decrement"
+        aria-label="Decrease quantity"
+      >
+        −
+      </button>
+      
+      <input 
+        type="number"
+        name="quantity"
+        fs-inputcounter-element="input"
+        fs-inputcounter-initial="1"
+        min="1"
+        max="100"
+        step="1"
+      >
+      
+      <button 
+        type="button"
+        fs-inputcounter-element="increment"
+        aria-label="Increase quantity"
+      >
+        +
+      </button>
+    </div>
+  </div>
+  
+  <button type="submit">Add to Cart</button>
+</form>
+```
+
+```html With Native Arrows
+<div class="counter">
+  <button fs-inputcounter-element="decrement">-</button>
+  
+  <input 
+    type="number"
+    fs-inputcounter-element="input"
+    fs-inputcounter-initial="10"
+    fs-inputcounter-showarrows="true"
+  >
+  
+  <button fs-inputcounter-element="increment">+</button>
+</div>
+```
+
+</CodeGroup>
+
+## How It Works
+
+1. **Identifies input** with the `input` element attribute
+2. **Finds increment/decrement buttons** in the same instance
+3. **Hides native arrows** unless `showarrows` is set to true
+4. **Sets initial value** if specified
+5. **Handles button clicks** to increment or decrement the value
+6. **Respects constraints** like min, max, and step attributes
+7. **Provides reset functionality** via the clear button
+
+## Instance Grouping
+
+To create multiple independent counters on the same page, use instance numbers:
+
+```html
+<div fs-inputcounter="1">
+  <!-- Counter 1 elements -->
+</div>
+
+<div fs-inputcounter="2">
+  <!-- Counter 2 elements -->
+</div>
+```
+
+## Accessibility
+
+The attribute includes built-in accessibility features:
+
+- Maintains proper ARIA attributes
+- Respects keyboard navigation
+- Works with screen readers
+- Supports standard HTML input constraints
+
+<Tip>
+Use `type="button"` on increment/decrement buttons inside forms to prevent them from submitting the form.
+</Tip>
+
+<Note>
+The input is automatically set to `type="number"` when the attribute initializes, ensuring proper numeric input behavior.
+</Note>
+
+## Native Arrow Hiding
+
+By default, the attribute hides native browser spinner arrows with the following CSS:
+
+```css
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+```
+
+This stylesheet is automatically injected unless `showarrows="true"` is set.

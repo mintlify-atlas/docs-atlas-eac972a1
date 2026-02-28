@@ -1,0 +1,425 @@
+---
+title: Webflow Integration
+description: Learn how Attributes by Finsweet integrates with Webflow and how to use attributes in Webflow projects
+---
+
+## Overview
+
+Attributes by Finsweet is designed specifically for Webflow, providing pre-built JavaScript functionality through HTML attributes. This allows designers to add advanced interactions and features without writing custom code.
+
+## Why Attributes for Webflow?
+
+### No-Code Solution
+
+Webflow excels at visual design but has limitations for certain interactions. Attributes fills the gap:
+
+- **No JavaScript knowledge required** - Add functionality through HTML attributes
+- **Visual workflow** - Configure everything in Webflow's Designer
+- **Production-ready** - Enterprise-grade, tested code
+- **Maintained** - Regular updates and bug fixes
+
+### Webflow-Native Approach
+
+Attributes leverages Webflow's built-in features:
+
+```mermaid
+graph TD
+    A[Webflow Designer] --> B[Add Custom Attributes]
+    B --> C[Publish Site]
+    C --> D[Attributes Library Loads]
+    D --> E[Detects Attributes]
+    E --> F[Applies Functionality]
+```
+
+## Adding Attributes in Webflow
+
+### 1. Add the Script
+
+In your Webflow project settings, add the Attributes script to the `<head>` or before `</body>`:
+
+```html
+<script 
+  type="module" 
+  src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@latest/attributes.js"
+  fs-attributes-auto="true"
+></script>
+```
+
+<Tip>
+Add the script in **Project Settings > Custom Code > Head Code** or **Footer Code** depending on your needs. For most use cases, adding it to the Footer Code (before `</body>`) provides the best performance.
+</Tip>
+
+### 2. Add Custom Attributes to Elements
+
+In the Webflow Designer:
+
+1. Select an element
+2. Open the **Settings Panel** (D key)
+3. Scroll to **Custom Attributes**
+4. Click **+** to add a new attribute
+5. Enter the attribute name (e.g., `fs-accordion-element`) and value (e.g., `component`)
+
+### 3. Publish and Test
+
+Publish your site and test the functionality. The Attributes library will:
+
+1. Load when the page loads
+2. Detect all `fs-*` attributes in the DOM
+3. Dynamically load only the required attribute packages
+4. Initialize the functionality
+
+## Webflow-Specific Patterns
+
+### Working with Webflow Components
+
+Webflow's component system works seamlessly with Attributes:
+
+```html
+<!-- Create this structure once as a Webflow Component -->
+<div fs-accordion-element="component" class="accordion">
+  <div fs-accordion-element="item" class="accordion-item">
+    <button fs-accordion-element="trigger" class="accordion-trigger">
+      Question
+    </button>
+    <div fs-accordion-element="content" class="accordion-content">
+      Answer
+    </div>
+  </div>
+</div>
+```
+
+Benefits:
+- **Reusable**: Copy the component across pages
+- **Consistent**: Attributes are preserved in component instances
+- **Maintainable**: Update the component once, apply everywhere
+
+<Note>
+When you create a Webflow component with custom attributes, all instances of that component will inherit those attributes automatically.
+</Note>
+
+### Working with CMS Collections
+
+Attributes work with Webflow CMS content:
+
+```html
+<!-- CMS Collection List -->
+<div fs-list-element="component" class="blog-list">
+  
+  <!-- CMS Collection Item (repeated for each post) -->
+  <div fs-list-element="item" class="blog-item">
+    <h3 class="blog-title">{CMS: Title}</h3>
+    <div class="blog-excerpt">{CMS: Excerpt}</div>
+    <span fs-list-element="category">{CMS: Category}</span>
+  </div>
+  
+  <!-- Empty state -->
+  <div fs-list-element="empty">No posts found</div>
+  
+</div>
+```
+
+Common CMS + Attributes patterns:
+- **CMS Filter** - Filter collection lists dynamically
+- **CMS Load More** - Paginate collection items
+- **CMS Lightbox** - Create lightboxes from CMS images
+- **CMS Sort** - Sort collection items client-side
+
+### Working with Webflow Interactions
+
+Attributes complement Webflow's native interactions:
+
+#### Use Webflow IX2 for:
+- Animations and transitions
+- Scroll-based effects
+- Simple show/hide interactions
+- Visual effects
+
+#### Use Attributes for:
+- Complex logic (forms, filtering, pagination)
+- State management (accordions, tabs, modals)
+- Data manipulation (counters, calculations)
+- External integrations
+
+**Example: Combining Both**
+
+```html
+<!-- Modal structure with Attributes -->
+<div fs-modal-element="modal" fs-modal-modal="gallery" class="modal">
+  
+  <!-- Use Webflow IX2 for fade-in animation -->
+  <div class="modal-content" data-ix="fade-in">
+    <button fs-modal-element="close">Close</button>
+    <!-- Content -->
+  </div>
+  
+</div>
+```
+
+<Info>
+Attributes handles the modal open/close logic and state, while Webflow Interactions can handle the visual animations. They work together seamlessly.
+</Info>
+
+## Performance in Webflow
+
+### Automatic Code Splitting
+
+Attributes uses dynamic imports to load only what you use:
+
+```typescript
+// From packages/attributes/src/load.ts:7-11
+export const loadAttribute = async (key: FinsweetAttributeKey) => {
+  switch (key) {
+    case 'accordion': {
+      return import('@finsweet/attributes-accordion');
+    }
+    // Only the packages you use are downloaded
+  }
+};
+```
+
+If your page only uses `fs-accordion-*` attributes:
+- ✓ Core library loads (~2KB gzipped)
+- ✓ Accordion package loads (~3KB gzipped)
+- ✗ Modal package doesn't load
+- ✗ List package doesn't load
+- ✗ Other packages don't load
+
+### Webflow's Publishing Pipeline
+
+When you publish a Webflow site:
+
+1. **HTML is minified** - Webflow optimizes your HTML
+2. **Assets are CDN-delivered** - Fast global distribution
+3. **Script loads asynchronously** - Non-blocking with `type="module"`
+4. **Attributes load on-demand** - Only used packages download
+
+Result: Minimal impact on page load time.
+
+### Optimization Tips
+
+#### 1. Use Explicit Declaration for Large Sites
+
+Instead of auto-detection:
+
+```html
+<!-- Auto-detection: Scans entire DOM -->
+<script 
+  type="module" 
+  src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@latest/attributes.js"
+  fs-attributes-auto="true"
+></script>
+```
+
+Use explicit declaration:
+
+```html
+<!-- Explicit: No DOM scanning -->
+<script 
+  type="module" 
+  src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@latest/attributes.js"
+  fs-accordion
+  fs-modal
+></script>
+```
+
+#### 2. Load Script in Footer
+
+Place the script before `</body>` to avoid blocking page render:
+
+**Project Settings > Custom Code > Footer Code**
+
+#### 3. Use CDN Caching
+
+The jsDelivr CDN automatically caches the library:
+
+```html
+<!-- Cached globally, fast downloads -->
+<script src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@latest/attributes.js"></script>
+```
+
+## Common Webflow Workflows
+
+### Creating an Accordion
+
+1. **Create the structure** in Webflow Designer:
+   - Add a div for the component
+   - Add divs for each item
+   - Add buttons for triggers
+   - Add divs for content
+
+2. **Add custom attributes**:
+   - Component: `fs-accordion-element="component"`
+   - Items: `fs-accordion-element="item"`
+   - Triggers: `fs-accordion-element="trigger"`
+   - Content: `fs-accordion-element="content"`
+
+3. **Style in Designer**:
+   - Set initial state (content hidden)
+   - Style expanded state
+   - Add hover effects
+
+4. **Publish and test**
+
+<Tip>
+Create a Webflow Symbol (Component) for your accordion item structure. This makes it easy to duplicate items and keeps attributes consistent.
+</Tip>
+
+### Creating a Filtered CMS List
+
+1. **Add CMS Collection List** in Webflow
+2. **Add filter buttons** above the list
+3. **Add custom attributes**:
+   - List wrapper: `fs-list-element="component"`
+   - List items: `fs-list-element="item"`
+   - Filter buttons: `fs-list-element="filter"` + `fs-list-filter="{category}"`
+   - Item categories: `fs-list-category="{category}"`
+
+4. **Style everything** in Designer
+5. **Publish and test** filtering
+
+### Creating a Modal
+
+1. **Create modal structure**:
+   - Add a div for the modal (position: fixed)
+   - Add overlay and content sections
+   - Add close button
+
+2. **Create trigger buttons** on your page
+
+3. **Add custom attributes**:
+   - Modal: `fs-modal-element="modal"` + `fs-modal-modal="uniqueId"`
+   - Triggers: `fs-modal-element="trigger"` + `fs-modal-target="uniqueId"`
+   - Close button: `fs-modal-element="close"`
+
+4. **Style the modal** (initial state: hidden)
+5. **Publish and test**
+
+## Webflow-Specific Utilities
+
+The Attributes library includes Webflow-specific utilities:
+
+```typescript
+// Available via window.FinsweetAttributes.utils
+window.FinsweetAttributes.utils = {
+  fetchPage: typeof fetchPage,
+  attachExternalStylesheets: typeof attachExternalStylesheets
+};
+```
+
+These utilities help attributes work seamlessly with Webflow's:
+- Multi-page apps
+- Dynamic content loading
+- Custom stylesheets
+- External integrations
+
+## Debugging in Webflow
+
+### Browser Console
+
+Open the browser console (F12) to debug:
+
+```javascript
+// Check if library loaded
+console.log(window.FinsweetAttributes);
+
+// Check loaded attributes
+console.log(window.FinsweetAttributes.modules);
+
+// Check library version
+console.log(window.FinsweetAttributes.version);
+
+// Check which attributes are active
+console.log(Array.from(window.FinsweetAttributes.process));
+```
+
+### Common Issues
+
+#### Attributes Not Working
+
+1. **Check script is added**: View page source, search for "@finsweet/attributes"
+2. **Check attributes are correct**: Inspect element, verify attribute names
+3. **Check console for errors**: Look for red error messages
+4. **Check attribute values**: Ensure values match documentation
+
+#### Attributes Load But Don't Work
+
+1. **Check element structure**: Verify parent-child relationships
+2. **Check for typos**: Attribute names must be exact
+3. **Check for conflicts**: Look for duplicate IDs or conflicting scripts
+4. **Check Webflow interactions**: Disable IX2 to test for conflicts
+
+## Version Management
+
+### Latest Version (Recommended for Development)
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@latest/attributes.js"></script>
+```
+
+Automatically gets the newest version. Good for:
+- Development
+- Testing new features
+- Non-critical projects
+
+### Pinned Version (Recommended for Production)
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2.0.0/attributes.js"></script>
+```
+
+Locks to a specific version. Good for:
+- Production sites
+- Client projects
+- When stability is critical
+
+<Note>
+While `@latest` is convenient, pinning to a specific version prevents unexpected changes when new versions are released. Update the version number manually when you're ready to upgrade.
+</Note>
+
+## Best Practices for Webflow
+
+### 1. Use Webflow Components
+
+Create reusable components with attributes built-in:
+- Consistent implementation
+- Faster development
+- Easier maintenance
+
+### 2. Document Your Attributes
+
+Use Webflow's element labels to document attributes:
+- What each attribute does
+- Required attribute combinations
+- Configuration notes
+
+### 3. Test Before Publishing
+
+Always test in Webflow Preview mode before publishing:
+- Test all interactions
+- Test on different screen sizes
+- Test with real content
+
+### 4. Plan Your Structure
+
+Sketch out the HTML structure before building:
+- Identify parent-child relationships
+- Plan attribute placement
+- Consider CMS integration
+
+### 5. Keep It Simple
+
+Start with basic implementations:
+- One attribute solution at a time
+- Test thoroughly
+- Add complexity gradually
+
+## Resources for Webflow Users
+
+- **Finsweet Extension**: Browser extension to help add attributes in Webflow
+- **Documentation**: Detailed guides for each attribute solution
+- **Finsweet Forum**: Community support and examples
+- **Webflow University**: Tutorials on custom attributes
+
+<Info>
+The Finsweet Chrome Extension streamlines adding attributes in Webflow by providing autocomplete and validation directly in the Webflow Designer.
+</Info>

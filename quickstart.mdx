@@ -1,80 +1,303 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart guide
+description: Build your first Attributes feature in 5 minutes. Learn the fundamentals by creating a copy-to-clipboard button.
 ---
 
-## Get started in three steps
+This guide will walk you through creating your first feature with Attributes. You'll build a copy-to-clipboard button that shows a success message when clicked.
 
-Get your documentation site running locally and make your first customization.
+## Prerequisites
 
-### Step 1: Set up your local environment
+Before starting, make sure you've [installed Attributes](/installation) in your project.
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+## What you'll build
 
-### Step 2: Deploy your changes
+A button that copies text to the clipboard with:
+- Custom text to copy
+- Visual feedback (active state)
+- Success message
+- Configurable duration
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+## Step-by-step tutorial
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+<Steps>
+  <Step title="Add the Copy Clip script">
+    First, add the Attributes script with the `copyclip` attribute to your page footer:
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    ```html
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js"
+      fs-copyclip
+    ></script>
+    ```
 
-### Step 3: Go live
+    <Tip>
+      In Webflow, add this to **Project Settings** > **Custom Code** > **Footer Code**.
+    </Tip>
+  </Step>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+  <Step title="Create the trigger button">
+    Add a button with the copy trigger attribute:
+
+    ```html
+    <button 
+      fs-copyclip-click 
+      fs-copyclip-text="Hello from Attributes!"
+      fs-copyclip-message="Copied to clipboard!"
+    >
+      Copy Text
+    </button>
+    ```
+
+    Let's break down the attributes:
+    - `fs-copyclip-click` - Marks this element as the copy trigger
+    - `fs-copyclip-text` - The text that will be copied
+    - `fs-copyclip-message` - Success message shown to the user
+  </Step>
+
+  <Step title="Add visual feedback (optional)">
+    Add a CSS class to show visual feedback when copying succeeds:
+
+    ```html
+    <button 
+      fs-copyclip-click 
+      fs-copyclip-text="Hello from Attributes!"
+      fs-copyclip-message="Copied to clipboard!"
+      fs-copyclip-activeclass="is-active"
+      fs-copyclip-duration="2000"
+    >
+      Copy Text
+    </button>
+    ```
+
+    Additional attributes:
+    - `fs-copyclip-activeclass` - CSS class added during success state (default: `is-copyclip-active`)
+    - `fs-copyclip-duration` - How long the active state lasts in milliseconds (default: `1000`)
+
+    Then add some CSS to style the active state:
+
+    ```css
+    .is-active {
+      background-color: #10b981;
+      color: white;
+    }
+    ```
+  </Step>
+
+  <Step title="Test your button">
+    1. Publish your site (or preview in Webflow)
+    2. Click the button
+    3. Paste (Ctrl/Cmd + V) to verify the text was copied
+    4. Watch the button change to the active state
+  </Step>
+</Steps>
+
+## Complete example
+
+Here's a complete example with HTML and CSS:
+
+<CodeGroup>
+```html HTML
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .copy-button {
+      padding: 12px 24px;
+      background-color: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .copy-button:hover {
+      background-color: #2563eb;
+    }
+
+    .copy-button.is-active {
+      background-color: #10b981;
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+  <button 
+    class="copy-button"
+    fs-copyclip-click 
+    fs-copyclip-text="Hello from Attributes!"
+    fs-copyclip-message="Copied!"
+    fs-copyclip-activeclass="is-active"
+    fs-copyclip-duration="2000"
+  >
+    Copy Text
+  </button>
+
+  <script
+    type="module"
+    src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js"
+    fs-copyclip
+  ></script>
+</body>
+</html>
+```
+
+```css CSS (Webflow)
+/* Add this to your Webflow project styles */
+.copy-button {
+  padding: 12px 24px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.copy-button:hover {
+  background-color: #2563eb;
+}
+
+.copy-button.is-active {
+  background-color: #10b981;
+  transform: scale(0.95);
+}
+```
+</CodeGroup>
+
+## Advanced: Copy from another element
+
+You can also copy text from another element instead of using `fs-copyclip-text`:
+
+```html
+<!-- The element containing the text to copy -->
+<div fs-copyclip-copy-this>
+  This text will be copied!
+</div>
+
+<!-- The trigger button -->
+<button fs-copyclip-click>
+  Copy Text
+</button>
+```
+
+Or copy from a sibling element:
+
+```html
+<div>
+  <!-- Text to copy -->
+  <p fs-copyclip-copy-sibling>
+    Copy this paragraph's content
+  </p>
+  
+  <!-- Trigger button (sibling of the text) -->
+  <button fs-copyclip-click>
+    Copy
+  </button>
+</div>
+```
+
+<Note>
+  When using `fs-copyclip-copy-this` or `fs-copyclip-copy-sibling`, the `fs-copyclip-text` attribute is ignored.
+</Note>
+
+## Try another attribute: Modal
+
+Now that you understand the basics, let's create a simple modal:
+
+```html
+<!-- Trigger button -->
+<button fs-modal-open="welcome">Open Modal</button>
+
+<!-- Modal element (hidden by default) -->
+<div 
+  fs-modal="welcome" 
+  fs-modal-animation="fade"
+  fs-modal-duration="300"
+  style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center;"
+>
+  <div style="background: white; padding: 2rem; border-radius: 8px; max-width: 500px;">
+    <h2>Welcome!</h2>
+    <p>This is a modal dialog created with Attributes.</p>
+    <button fs-modal-close>Close</button>
+  </div>
+</div>
+
+<!-- Don't forget to add fs-modal to your script -->
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js"
+  fs-copyclip
+  fs-modal
+></script>
+```
+
+Key modal attributes:
+- `fs-modal="{name}"` - Defines the modal element with a unique name
+- `fs-modal-open="{name}"` - Opens the modal with the matching name
+- `fs-modal-close` - Closes the modal when clicked
+- `fs-modal-animation` - Animation type: `fade`, `slide-up`, `slide-down`, `grow`, etc.
+- `fs-modal-duration` - Animation duration in milliseconds
+
+<Tip>
+  The modal automatically handles keyboard navigation (ESC to close), focus management, and background scroll locking.
+</Tip>
+
+## Understanding the attribute pattern
+
+All Attributes follow a consistent naming pattern:
+
+```
+fs-{attribute-name}-{element-or-setting}
+```
+
+For example:
+- `fs-copyclip-click` - Copy Clip's click trigger element
+- `fs-copyclip-text` - Copy Clip's text setting
+- `fs-modal-open` - Modal's open trigger element
+- `fs-modal-animation` - Modal's animation setting
+
+This pattern makes it easy to learn new attributes once you understand one.
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Explore all attributes" icon="grid" href="/attributes/list">
+    Browse all 28 available attributes and their features
+  </Card>
+  <Card title="API reference" icon="code" href="/advanced/api-reference">
+    Learn about the JavaScript API for advanced control
+  </Card>
+  <Card title="Core concepts" icon="book" href="/concepts/how-it-works">
+    Understand how Attributes work under the hood
+  </Card>
+  <Card title="Get support" icon="question" href="https://forum.finsweet.com">
+    Ask questions in the Finsweet community forum
+  </Card>
 </CardGroup>
 
+## Troubleshooting
+
+**Button doesn't copy anything**
+- Verify the script is loaded (check browser console for errors)
+- Ensure `fs-copyclip` attribute is on the script tag
+- Check that `fs-copyclip-click` is on the button
+- Confirm your browser supports the Clipboard API
+
+**Modal doesn't open**
+- Verify `fs-modal` attribute is on the script tag
+- Check that the `fs-modal-open` value matches the `fs-modal` value exactly
+- Ensure the modal element has `display: none` initially
+- Look for JavaScript errors in the browser console
+
+**Active class not applying**
+- Verify the CSS class name matches the `fs-copyclip-activeclass` value
+- Check that your CSS is properly loaded
+- Inspect the element during the active state to see if the class is added
+
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  Open your browser's developer console (F12) to see any error messages from Attributes. Most issues will show helpful error messages.
 </Note>
