@@ -54,11 +54,11 @@ interface FinsweetAttributes {
 </ParamField>
 
 <ParamField path="modules" type="object">
-  An object containing controls for each loaded Attribute solution. Keys are Attribute names (e.g., `'cmsload'`, `'scrolldisable'`).
+  An object containing controls for each loaded Attribute solution. Keys are Attribute names (e.g., `'list'`, `'scrolldisable'`).
 
   ```javascript
   // Access the CMS Load attribute controls
-  const cmsload = window.FinsweetAttributes.modules.cmsload;
+  const list = window.FinsweetAttributes.modules.list;
   ```
 
   Each module has the following structure:
@@ -76,7 +76,7 @@ interface FinsweetAttributes {
       Destroys the Attribute instance and removes all event listeners and side effects.
 
       ```javascript
-      window.FinsweetAttributes.modules.cmsload.destroy();
+      window.FinsweetAttributes.modules.list.destroy();
       ```
     </ParamField>
 
@@ -84,7 +84,7 @@ interface FinsweetAttributes {
       Destroys and reinitializes the Attribute.
 
       ```javascript
-      await window.FinsweetAttributes.modules.cmsload.restart();
+      await window.FinsweetAttributes.modules.list.restart();
       ```
     </ParamField>
   </Expandable>
@@ -94,7 +94,7 @@ interface FinsweetAttributes {
   A Set containing the keys of Attributes that are currently running or have been initialized.
 
   ```javascript
-  if (window.FinsweetAttributes.process.has('cmsload')) {
+  if (window.FinsweetAttributes.process.has('list')) {
     console.log('CMS Load is running');
   }
   ```
@@ -131,7 +131,7 @@ interface FinsweetAttributes {
 Dynamically loads an Attribute solution at runtime.
 
 <ParamField path="attribute" type="string" required>
-  The Attribute key to load (e.g., `'cmsload'`, `'scrolldisable'`, `'accordion'`).
+  The Attribute key to load (e.g., `'list'`, `'scrolldisable'`, `'accordion'`).
 </ParamField>
 
 <ParamField returns="Promise<any> | undefined">
@@ -140,7 +140,7 @@ Dynamically loads an Attribute solution at runtime.
 
 ```javascript
 // Load CMS Load dynamically
-await window.FinsweetAttributes.load('cmsload');
+await window.FinsweetAttributes.load('list');
 console.log('CMS Load has been loaded and initialized');
 ```
 
@@ -161,7 +161,7 @@ Registers one or more callbacks to run after specific Attributes have loaded. Th
 ```javascript
 // Single callback
 window.FinsweetAttributes.push([
-  'cmsload',
+  'list',
   (result) => {
     console.log('CMS Load is ready!', result);
   }
@@ -169,7 +169,7 @@ window.FinsweetAttributes.push([
 
 // Multiple callbacks
 window.FinsweetAttributes.push(
-  ['cmsload', (result) => console.log('CMS Load ready', result)],
+  ['list', (result) => console.log('CMS Load ready', result)],
   ['scrolldisable', (result) => console.log('Scroll Disable ready', result)]
 );
 ```
@@ -179,7 +179,7 @@ window.FinsweetAttributes.push(
 
   ```javascript
   window.FinsweetAttributes ||= [];
-  window.FinsweetAttributes.push(['cmsload', callback]);
+  window.FinsweetAttributes.push(['list', callback]);
   ```
 </Warning>
 
@@ -205,7 +205,7 @@ If you need to execute code after an Attribute has initialized:
 ```javascript
 window.FinsweetAttributes ||= [];
 window.FinsweetAttributes.push([
-  'cmsload',
+  'list',
   (result) => {
     // CMS Load is ready
     console.log('CMS content has been loaded');
@@ -237,7 +237,7 @@ If you need to reinitialize an Attribute (e.g., after adding new content to the 
 
 ```javascript
 // Restart CMS Load to pick up new elements
-await window.FinsweetAttributes.modules.cmsload?.restart();
+await window.FinsweetAttributes.modules.list?.restart();
 ```
 
 ### Destroying and Cleaning Up
@@ -258,7 +258,7 @@ component.onDestroy(cleanup);
 ### Checking if an Attribute is Running
 
 ```javascript
-if (window.FinsweetAttributes?.process.has('cmsload')) {
+if (window.FinsweetAttributes?.process.has('list')) {
   console.log('CMS Load is currently running');
 } else {
   console.log('CMS Load is not active');
@@ -272,7 +272,7 @@ if (window.FinsweetAttributes?.process.has('cmsload')) {
 console.log('Library:', window.FinsweetAttributes.version);
 
 // Individual Attribute versions
-console.log('CMS Load:', window.FinsweetAttributes.modules.cmsload?.version);
+console.log('CMS Load:', window.FinsweetAttributes.modules.list?.version);
 console.log('Accordion:', window.FinsweetAttributes.modules.accordion?.version);
 ```
 
@@ -293,7 +293,7 @@ const attributes: FinsweetAttributes = window.FinsweetAttributes;
 
 // Typed callback
 const callback: FinsweetAttributesCallback = [
-  'cmsload',
+  'list',
   (result: any) => {
     console.log(result);
   }
@@ -312,11 +312,11 @@ import { useEffect } from 'react';
 function App() {
   useEffect(() => {
     // Load Attributes when component mounts
-    window.FinsweetAttributes?.load('cmsload');
+    window.FinsweetAttributes?.load('list');
 
     // Cleanup when component unmounts
     return () => {
-      window.FinsweetAttributes?.modules.cmsload?.destroy();
+      window.FinsweetAttributes?.modules.list?.destroy();
     };
   }, []);
 
@@ -331,12 +331,12 @@ function App() {
 import { onMounted, onUnmounted } from 'vue';
 
 onMounted(async () => {
-  await window.FinsweetAttributes?.load('cmsload');
+  await window.FinsweetAttributes?.load('list');
   console.log('CMS Load ready');
 });
 
 onUnmounted(() => {
-  window.FinsweetAttributes?.modules.cmsload?.destroy();
+  window.FinsweetAttributes?.modules.list?.destroy();
 });
 </script>
 ```
@@ -348,11 +348,11 @@ onUnmounted(() => {
   import { onMount, onDestroy } from 'svelte';
 
   onMount(async () => {
-    await window.FinsweetAttributes?.load('cmsload');
+    await window.FinsweetAttributes?.load('list');
   });
 
   onDestroy(() => {
-    window.FinsweetAttributes?.modules.cmsload?.destroy();
+    window.FinsweetAttributes?.modules.list?.destroy();
   });
 </script>
 ```

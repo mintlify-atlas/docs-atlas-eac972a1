@@ -21,8 +21,8 @@ This guide covers common issues you might encounter when using Finsweet Attribut
        <!-- ❌ Wrong - no attribute key -->
        <script type="module" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js"></script>
 
-       <!-- ✅ Correct - includes fs-cmsload -->
-       <script type="module" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js" fs-cmsload></script>
+       <!-- ✅ Correct - includes fs-list -->
+       <script type="module" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js" fs-list></script>
        ```
 
     2. **Script tag not set to module type**
@@ -46,7 +46,7 @@ This guide covers common issues you might encounter when using Finsweet Attribut
        <script fs-cmsLoad></script>
        
        <!-- ✅ Correct -->
-       <script fs-cmsload></script>
+       <script fs-list></script>
        ```
   </Accordion>
 
@@ -61,11 +61,11 @@ This guide covers common issues you might encounter when using Finsweet Attribut
 
        ```html
        <!-- Attributes library -->
-       <script type="module" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js" fs-cmsload></script>
+       <script type="module" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js" fs-list></script>
 
        <!-- Your custom code -->
        <script>
-         window.FinsweetAttributes?.push(['cmsload', callback]);
+         window.FinsweetAttributes?.push(['list', callback]);
        </script>
        ```
 
@@ -75,7 +75,7 @@ This guide covers common issues you might encounter when using Finsweet Attribut
 
        ```javascript
        window.FinsweetAttributes ||= [];
-       window.FinsweetAttributes.push(['cmsload', callback]);
+       window.FinsweetAttributes.push(['list', callback]);
        ```
 
     3. **Wait for the library to load**
@@ -84,7 +84,7 @@ This guide covers common issues you might encounter when using Finsweet Attribut
 
        ```javascript
        if (window.FinsweetAttributes) {
-         window.FinsweetAttributes.load('cmsload');
+         window.FinsweetAttributes.load('list');
        }
        ```
   </Accordion>
@@ -98,12 +98,12 @@ This guide covers common issues you might encounter when using Finsweet Attribut
 
     ```html
     <!-- ✅ Correct - different Attributes -->
-    <script type="module" src="..." fs-cmsload></script>
+    <script type="module" src="..." fs-list></script>
     <script type="module" src="..." fs-scrolldisable></script>
 
     <!-- ❌ Avoid - same Attribute twice -->
-    <script type="module" src="..." fs-cmsload></script>
-    <script type="module" src="..." fs-cmsload></script>
+    <script type="module" src="..." fs-list></script>
+    <script type="module" src="..." fs-list></script>
     ```
   </Accordion>
 </AccordionGroup>
@@ -211,13 +211,13 @@ This guide covers common issues you might encounter when using Finsweet Attribut
 
        ```html
        <!-- ✅ Correct -->
-       <div fs-cmsload-element="list"></div>
+       <div fs-list-element="list"></div>
 
        <!-- ❌ Wrong - missing hyphen -->
-       <div fs-cmsloadelement="list"></div>
+       <div fs-listelement="list"></div>
 
        <!-- ❌ Wrong - wrong separator -->
-       <div fs-cmsload_element="list"></div>
+       <div fs-list_element="list"></div>
        ```
 
     2. **Verify element exists when Attribute loads**
@@ -226,7 +226,7 @@ This guide covers common issues you might encounter when using Finsweet Attribut
 
        ```javascript
        // After adding new elements to DOM
-       await window.FinsweetAttributes.modules.cmsload?.restart();
+       await window.FinsweetAttributes.modules.list?.restart();
        ```
 
     3. **Check for typos in element names**
@@ -253,13 +253,13 @@ This guide covers common issues you might encounter when using Finsweet Attribut
 
        ```javascript
        // Destroy old instance
-       window.FinsweetAttributes.modules.cmsload?.destroy();
+       window.FinsweetAttributes.modules.list?.destroy();
        
        // Load new content
        // ...
        
        // Restart Attribute
-       await window.FinsweetAttributes.modules.cmsload?.restart();
+       await window.FinsweetAttributes.modules.list?.restart();
        ```
   </Accordion>
 
@@ -305,7 +305,7 @@ This guide covers common issues you might encounter when using Finsweet Attribut
        Instead of `fs-attributes-auto`, explicitly list the Attributes you need:
 
        ```html
-       <script type="module" src="..." fs-cmsload fs-scrolldisable></script>
+       <script type="module" src="..." fs-list fs-scrolldisable></script>
        ```
 
     3. **Check for redundant initializations**
@@ -423,9 +423,9 @@ Create a minimal test page with just the Attribute and essential code:
   <title>Test</title>
 </head>
 <body>
-  <div fs-cmsload-element="list"></div>
+  <div fs-list-element="list"></div>
   
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js" fs-cmsload></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js" fs-list></script>
 </body>
 </html>
 ```
@@ -456,7 +456,7 @@ If you're still experiencing issues:
     The Attributes library hasn't loaded yet. Use optional chaining:
 
     ```javascript
-    window.FinsweetAttributes?.load('cmsload');
+    window.FinsweetAttributes?.load('list');
     ```
   </Accordion>
 
@@ -468,8 +468,8 @@ If you're still experiencing issues:
     The Attribute module hasn't been loaded. Check that the Attribute initialized successfully:
 
     ```javascript
-    if (window.FinsweetAttributes?.modules.cmsload) {
-      window.FinsweetAttributes.modules.cmsload.destroy();
+    if (window.FinsweetAttributes?.modules.list) {
+      window.FinsweetAttributes.modules.list.destroy();
     }
     ```
   </Accordion>
